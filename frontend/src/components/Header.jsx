@@ -19,13 +19,12 @@ export const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+          <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
             <img 
-              src="https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/8e35uk7b_1.svg" 
+              src="https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/m7mi9jjv_3.svg" 
               alt="VERSO" 
-              className="h-10 w-auto"
+              className="h-12 w-auto"
             />
-            <span className="text-gray-400 text-sm font-light tracking-wider">SOFTECH</span>
           </Link>
 
           {/* Desktop Navigation */}
