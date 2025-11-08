@@ -1,32 +1,38 @@
 import React from "react";
 import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "./components/ui/sonner";
 import { Header } from "./components/Header";
-import { HeroSection } from "./components/HeroSection";
-import { ReportsSection } from "./components/ReportsSection";
-import { FeaturesSection } from "./components/FeaturesSection";
-import { WorkshopSection } from "./components/WorkshopSection";
-import { SupplierSection } from "./components/SupplierSection";
-import { PlatformSection } from "./components/PlatformSection";
-import { FAQSection } from "./components/FAQSection";
 import { Footer } from "./components/Footer";
+import { Home } from "./pages/Home";
+import { ReportsPage } from "./pages/ReportsPage";
+import { TalleresPage } from "./pages/TalleresPage";
+import { ProveedoresPage } from "./pages/ProveedoresPage";
+import { PlataformaPage } from "./pages/PlataformaPage";
+import { FAQPage } from "./pages/FAQPage";
+import { FAQSection } from "./components/FAQSection";
 
 function App() {
   return (
-    <div className="App">
-      <Header />
-      <main>
-        <HeroSection />
-        <ReportsSection />
-        <FeaturesSection />
-        <WorkshopSection />
-        <SupplierSection />
-        <PlatformSection />
-        <FAQSection />
-      </main>
-      <Footer />
-      <Toaster position="top-right" />
-    </div>
+    <BrowserRouter>
+      <div className="App">
+        <Header />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/reportes" element={<ReportsPage />} />
+            <Route path="/talleres" element={<TalleresPage />} />
+            <Route path="/proveedores" element={<ProveedoresPage />} />
+            <Route path="/plataforma" element={<PlataformaPage />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="/nosotros" element={<Home />} />
+            <Route path="/contacto" element={<Home />} />
+          </Routes>
+        </main>
+        <Footer />
+        <Toaster position="top-right" />
+      </div>
+    </BrowserRouter>
   );
 }
 
