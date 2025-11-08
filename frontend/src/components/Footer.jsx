@@ -19,13 +19,12 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           {/* Logo and description */}
           <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center space-x-2 mb-6">
+            <div className="mb-6">
               <img 
-                src="https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/8e35uk7b_1.svg" 
+                src="https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/m7mi9jjv_3.svg" 
                 alt="VERSO" 
-                className="h-10 w-auto"
+                className="h-12 w-auto"
               />
-              <span className="text-gray-400 text-sm font-light tracking-wider">SOFTECH</span>
             </div>
             <p className="text-gray-400 leading-relaxed mb-6">
               Conectando el futuro del sector automotriz con soluciones digitales innovadoras 
