@@ -21,7 +21,7 @@ export const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
             <img 
-              src="https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/m7mi9jjv_3.svg" 
+              src="https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/b11ds7pz_3.png" 
               alt="VERSO" 
               className="h-12 w-auto"
             />
