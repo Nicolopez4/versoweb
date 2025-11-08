@@ -160,6 +160,15 @@ export const Header = () => {
             <Button 
               onClick={() => {
                 setIsMenuOpen(false);
+                navigate('/plataforma');
+              }}
+              className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white shadow-lg shadow-cyan-500/30"
+            >
+              ACCEDER A LA PLATAFORMA
+            </Button>
+            <Button 
+              onClick={() => {
+                setIsMenuOpen(false);
                 navigate('/contacto');
               }}
               variant="outline" 
