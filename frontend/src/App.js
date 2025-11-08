@@ -24,6 +24,7 @@ function App() {
             <Route path="/reportes" element={<ReportsPage />} />
             <Route path="/talleres" element={<TalleresPage />} />
             <Route path="/proveedores" element={<ProveedoresPage />} />
+            <Route path="/propietarios" element={<PropietariosPage />} />
             <Route path="/plataforma" element={<PlataformaPage />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/nosotros" element={<Home />} />
