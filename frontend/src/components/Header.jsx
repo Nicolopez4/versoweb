@@ -91,6 +91,12 @@ export const Header = () => {
             </Link>
             
             <Button 
+              onClick={() => navigate('/plataforma')}
+              className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white px-6 transition-all duration-300 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50"
+            >
+              ACCEDER A LA PLATAFORMA
+            </Button>
+            <Button 
               onClick={() => navigate('/contacto')}
               variant="outline" 
               className="border-purple-500 text-purple-400 hover:bg-purple-500/10 px-6 transition-all duration-300"
