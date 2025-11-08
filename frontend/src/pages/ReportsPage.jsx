@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
-import { Search, FileText, CheckCircle, Shield, Clock, BarChart } from 'lucide-react';
+import { Search, FileText, CheckCircle, Shield, Clock, BarChart, Database, Award, TrendingUp } from 'lucide-react';
 import { toast } from 'sonner';
 
 export const ReportsPage = () => {
@@ -22,44 +22,55 @@ export const ReportsPage = () => {
 
   const features = [
     {
+      icon: Database,
+      title: 'Base de Datos Centralizada',
+      description: 'Accede al historial completo almacenado en la nube de VERSO, similar a CARFAX en Estados Unidos.'
+    },
+    {
       icon: FileText,
-      title: 'Historial Completo',
-      description: 'Accede al historial completo de mantenimiento, reparaciones y servicios realizados al vehículo.'
+      title: 'Historial Detallado',
+      description: 'Visualiza todos los mantenimientos y reparaciones realizados en cualquier taller conectado a VERSO.'
     },
     {
       icon: Shield,
-      title: 'Verificación de Accidentes',
-      description: 'Conoce si el vehículo ha estado involucrado en accidentes y el nivel de daños reportados.'
+      title: 'Información Verificada',
+      description: 'Datos verificados y certificados por talleres autorizados en toda la red VERSO.'
     },
     {
       icon: Clock,
-      title: 'Kilometraje Verificado',
-      description: 'Verificación del kilometraje real del vehículo para evitar fraudes y manipulaciones.'
+      title: 'Historial Completo',
+      description: 'Desde el primer mantenimiento hasta la última reparación, todo registrado y actualizado.'
     },
     {
       icon: BarChart,
       title: 'Valoración del Vehículo',
-      description: 'Obtén una estimación del valor de mercado basada en el historial y condición del vehículo.'
+      description: 'Determina el valor real del vehículo basado en su historial de mantenimiento documentado.'
+    },
+    {
+      icon: Award,
+      title: 'Certificado de Autenticidad',
+      description: 'Cada reporte incluye certificación de los datos consultados para mayor confianza.'
     }
   ];
 
-  const plans = [
-    {
-      name: 'Reporte Básico',
-      price: '$9.99',
-      features: ['Historial de mantenimiento', 'Verificación de VIN', 'Reporte de accidentes', 'Soporte por email']
-    },
-    {
-      name: 'Reporte Premium',
-      price: '$19.99',
-      features: ['Todo lo del plan básico', 'Valoración de mercado', 'Historial de propietarios', 'Alertas de fraude', 'Soporte prioritario'],
-      popular: true
-    },
-    {
-      name: 'Reporte Profesional',
-      price: '$29.99',
-      features: ['Todo lo del plan premium', 'Inspección técnica detallada', 'Certificado de autenticidad', 'Consultoría personalizada', 'Soporte 24/7']
-    }
+  const benefits = [
+    'Evita comprar vehículos con problemas ocultos',
+    'Conoce el estado real de mantenimiento del vehículo',
+    'Accede a información de talleres certificados en toda la red',
+    'Toma decisiones informadas antes de comprar',
+    'Verifica el kilometraje real del vehículo',
+    'Historial actualizado en tiempo real desde la nube'
+  ];
+
+  const whatsIncluded = [
+    'Historial completo de mantenimientos preventivos',
+    'Registro de todas las reparaciones realizadas',
+    'Detalles de repuestos e insumos utilizados',
+    'Evidencia fotográfica de servicios realizados',
+    'Listas de chequeo de calidad completadas',
+    'Fecha y taller donde se realizó cada servicio',
+    'Estado de planes de mantenimiento',
+    'Diagnósticos registrados en el sistema'
   ];
 
   return (
@@ -70,15 +81,21 @@ export const ReportsPage = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/30 via-transparent to-transparent"></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center space-x-2 bg-purple-500/10 border border-purple-500/30 rounded-full px-4 py-2 mb-6">
+            <Database className="text-purple-400" size={16} />
+            <span className="text-purple-300 text-sm font-medium">VERSO NUBE - Similar a CARFAX</span>
+          </div>
+          
           <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
-            Informes del Historial
+            El historial completo de
             <br />
             <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Vehicular VERSO
+              tu vehículo en un solo lugar
             </span>
           </h1>
           <p className="text-gray-400 text-xl max-w-3xl mx-auto mb-12">
-            Toma decisiones informadas con reportes detallados del historial completo de cualquier vehículo
+            Accede al repositorio central de historiales vehiculares de VERSO. Consulta todos los mantenimientos 
+            y reparaciones realizados en talleres conectados a nuestra red.
           </p>
 
           {/* Search Box */}
@@ -89,28 +106,28 @@ export const ReportsPage = () => {
                   onClick={() => setSearchType('vin')}
                   className={`flex-1 rounded-xl transition-all duration-300 ${
                     searchType === 'vin'
-                      ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg'
                       : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
                   }`}
                 >
-                  VIN
+                  BUSCAR POR VIN
                 </Button>
                 <Button
                   onClick={() => setSearchType('placa')}
                   className={`flex-1 rounded-xl transition-all duration-300 ${
                     searchType === 'placa'
-                      ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg'
                       : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
                   }`}
                 >
-                  PLACA
+                  BUSCAR POR PLACA
                 </Button>
               </div>
 
               <div className="relative mb-6">
                 <Input
                   type="text"
-                  placeholder={searchType === 'vin' ? 'Ingresa el VIN' : 'Ingresa la PLACA'}
+                  placeholder={searchType === 'vin' ? 'Ingresa el VIN del vehículo' : 'Ingresa la PLACA del vehículo'}
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
@@ -123,7 +140,32 @@ export const ReportsPage = () => {
                   <Search size={18} />
                 </Button>
               </div>
+              
+              <p className="text-gray-400 text-sm">
+                Consulta el historial completo almacenado en la nube de VERSO
+              </p>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* What's Included */}
+      <section className="relative py-32">
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-black to-slate-900"></div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">¿Qué incluye el informe VERSO?</h2>
+            <p className="text-gray-400 text-lg">Información detallada de cada servicio realizado al vehículo</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto mb-16">
+            {whatsIncluded.map((item, index) => (
+              <div key={index} className="flex items-start space-x-3 bg-white/5 backdrop-blur-sm border border-purple-500/20 p-4 rounded-xl">
+                <CheckCircle className="text-purple-400 mt-1 flex-shrink-0" size={20} />
+                <span className="text-gray-300">{item}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -132,16 +174,16 @@ export const ReportsPage = () => {
       <section className="relative py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">¿Qué incluye tu reporte?</h2>
-            <p className="text-gray-400 text-lg">Información completa y verificada para tu tranquilidad</p>
+            <h2 className="text-4xl font-bold text-white mb-4">Características del Sistema VERSO Nube</h2>
+            <p className="text-gray-400 text-lg">La plataforma central de historiales vehiculares</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
-                <Card key={index} className="bg-white/5 backdrop-blur-sm border-purple-500/20 p-6 hover:border-purple-500/40 transition-all duration-300">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mb-4">
+                <Card key={index} className="bg-white/5 backdrop-blur-sm border-purple-500/20 p-6 hover:border-purple-500/40 transition-all duration-300 group">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Icon className="text-purple-400" size={24} />
                   </div>
                   <h3 className="text-lg font-bold text-white mb-2">{feature.title}</h3>
@@ -153,38 +195,84 @@ export const ReportsPage = () => {
         </div>
       </section>
 
-      {/* Pricing */}
+      {/* Benefits */}
       <section className="relative py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">Planes y Precios</h2>
-            <p className="text-gray-400 text-lg">Elige el plan que mejor se adapte a tus necesidades</p>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-4xl font-bold text-white mb-6">
+                ¿Por qué necesitas el
+                <br />
+                <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                  informe VERSO?
+                </span>
+              </h2>
+              <p className="text-gray-400 text-lg mb-8">
+                Toma decisiones inteligentes con información verificada y actualizada en tiempo real
+              </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {plans.map((plan, index) => (
-              <Card key={index} className={`p-8 ${plan.popular ? 'bg-gradient-to-b from-purple-500/20 to-transparent border-purple-500/40 scale-105' : 'bg-white/5 border-purple-500/20'} backdrop-blur-sm transition-all duration-300 hover:scale-105`}>
-                {plan.popular && (
-                  <div className="inline-block bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">
-                    MÁS POPULAR
+              <div className="space-y-4 mb-8">
+                {benefits.map((benefit, index) => (
+                  <div key={index} className="flex items-start space-x-3">
+                    <TrendingUp className="text-purple-400 mt-1 flex-shrink-0" size={20} />
+                    <span className="text-gray-300">{benefit}</span>
                   </div>
-                )}
-                <h3 className="text-2xl font-bold text-white mb-2">{plan.name}</h3>
-                <div className="text-4xl font-bold text-purple-400 mb-6">{plan.price}</div>
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start space-x-2 text-gray-300">
-                      <CheckCircle className="text-purple-400 mt-1 flex-shrink-0" size={16} />
-                      <span className="text-sm">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Button className={`w-full ${plan.popular ? 'bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600' : 'bg-white/10 hover:bg-white/20'} text-white rounded-xl py-6`}>
-                  Obtener Reporte
-                </Button>
-              </Card>
-            ))}
+                ))}
+              </div>
+
+              <Button 
+                onClick={handleSearch}
+                size="lg"
+                className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-8 py-6 text-lg rounded-xl shadow-lg"
+              >
+                Obtener Informe Ahora
+              </Button>
+            </div>
+
+            <Card className="bg-gradient-to-br from-purple-500/20 to-pink-500/20 border-purple-500/30 backdrop-blur-sm p-8">
+              <div className="text-center mb-6">
+                <Database className="text-purple-400 mx-auto mb-4" size={48} />
+                <h3 className="text-2xl font-bold text-white mb-2">Historial Centralizado</h3>
+                <p className="text-gray-300">Similar a CARFAX en Estados Unidos</p>
+              </div>
+              <div className="space-y-4">
+                <div className="bg-white/5 border border-purple-500/20 rounded-xl p-4">
+                  <div className="text-3xl font-bold text-purple-400 mb-1">100%</div>
+                  <div className="text-gray-400 text-sm">Datos Verificados</div>
+                </div>
+                <div className="bg-white/5 border border-purple-500/20 rounded-xl p-4">
+                  <div className="text-3xl font-bold text-purple-400 mb-1">24/7</div>
+                  <div className="text-gray-400 text-sm">Acceso Instantáneo</div>
+                </div>
+                <div className="bg-white/5 border border-purple-500/20 rounded-xl p-4">
+                  <div className="text-3xl font-bold text-purple-400 mb-1">+15k</div>
+                  <div className="text-gray-400 text-sm">Talleres Conectados</div>
+                </div>
+              </div>
+            </Card>
           </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative py-32">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Card className="bg-gradient-to-br from-purple-500/20 to-pink-500/20 border-purple-500/30 backdrop-blur-sm p-12 text-center">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Consulta el Historial Antes de Comprar
+            </h2>
+            <p className="text-gray-300 text-lg mb-8">
+              Únete a miles de usuarios que toman decisiones inteligentes con VERSO
+            </p>
+            <Button 
+              onClick={handleSearch}
+              size="lg"
+              className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-12 py-6 text-lg rounded-xl"
+            >
+              <Search className="mr-2" size={20} />
+              Buscar Historial Ahora
+            </Button>
+          </Card>
         </div>
       </section>
     </div>
