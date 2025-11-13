@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -6,7 +6,21 @@ import { Link, useNavigate } from 'react-router-dom';
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showSolutionsMenu, setShowSolutionsMenu] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const solutions = [
     { name: 'App Talleres Mecánicos', path: '/talleres', description: 'Gestión integral para tu taller' },
