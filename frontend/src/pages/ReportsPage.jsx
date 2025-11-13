@@ -233,7 +233,7 @@ export const ReportsPage = () => {
               <div className="text-center mb-6">
                 <Database className="text-purple-400 mx-auto mb-4" size={48} />
                 <h3 className="text-2xl font-bold text-white mb-2">Historial Centralizado</h3>
-                <p className="text-gray-300">Similar a CARFAX en Estados Unidos</p>
+                <p className="text-gray-300">Plataforma líder de historiales vehiculares</p>
               </div>
               <div className="space-y-4">
                 <div className="bg-white/5 border border-purple-500/20 rounded-xl p-4">
