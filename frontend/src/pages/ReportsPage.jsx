@@ -95,7 +95,7 @@ export const ReportsPage = () => {
           </h1>
           <p className="text-gray-400 text-xl max-w-3xl mx-auto mb-12">
             Accede al repositorio central de historiales vehiculares de VERSO. Consulta todos los mantenimientos 
-            y reparaciones realizados en talleres conectados a nuestra red.
+            y reparaciones realizados en talleres conectados a nuestra red en toda la región.
           </p>
 
           {/* Search Box */}
