@@ -135,7 +135,7 @@ export const Header = () => {
 
       {/* Mobile Navigation */}
       {isMenuOpen && (
-        <div className="md:hidden bg-black/95 backdrop-blur-xl border-t border-purple-500/20">
+        <div className="md:hidden bg-black/95 backdrop-blur-xl border-t border-purple-500/20 shadow-lg">
           <div className="px-4 py-6 space-y-4">
             <Link
               to="/reportes"
