@@ -24,7 +24,7 @@ export const ReportsPage = () => {
     {
       icon: Database,
       title: 'Base de Datos Centralizada',
-      description: 'Accede al historial completo almacenado en la nube de VERSO, similar a CARFAX en Estados Unidos.'
+      description: 'Accede al historial completo almacenado en la nube de VERSO, la plataforma líder de la región.'
     },
     {
       icon: FileText,
