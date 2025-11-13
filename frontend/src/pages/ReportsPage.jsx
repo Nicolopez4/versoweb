@@ -83,7 +83,7 @@ export const ReportsPage = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center space-x-2 bg-purple-500/10 border border-purple-500/30 rounded-full px-4 py-2 mb-6">
             <Database className="text-purple-400" size={16} />
-            <span className="text-purple-300 text-sm font-medium">VERSO NUBE - Similar a CARFAX</span>
+            <span className="text-purple-300 text-sm font-medium">VERSO NUBE - Historial Vehicular</span>
           </div>
           
           <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
