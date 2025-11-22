@@ -6,6 +6,7 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
 import { ReportsPage } from "./pages/ReportsPage";
+import { InformeVehicularPage } from "./pages/InformeVehicularPage";
 import { TalleresPage } from "./pages/TalleresPage";
 import { ProveedoresPage } from "./pages/ProveedoresPage";
 import { PropietariosPage } from "./pages/PropietariosPage";
