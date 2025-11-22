@@ -16,7 +16,7 @@ export const ReportsPage = () => {
     }
     toast.success(`Buscando historial para ${searchType.toUpperCase()}: ${searchValue}`);
     setTimeout(() => {
-      toast.info('Reporte disponible para compra');
+      window.location.href = `/informe?type=${searchType}&value=${searchValue}`;
     }, 1500);
   };
 
