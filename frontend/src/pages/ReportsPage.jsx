@@ -2,18 +2,25 @@ import React, { useState } from 'react';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
-import { Search, FileText, CheckCircle, Shield, Clock, BarChart, Database, Award, TrendingUp } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../components/ui/dialog';
+import { Search, FileText, CheckCircle, Shield, Clock, BarChart, Database, Award, TrendingUp, AlertCircle, Car } from 'lucide-react';
 import { toast } from 'sonner';
 
 export const ReportsPage = () => {
   const [searchType, setSearchType] = useState('vin');
   const [searchValue, setSearchValue] = useState('');
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
 
   const handleSearch = () => {
     if (!searchValue.trim()) {
       toast.error('Por favor ingresa un VIN o PLACA válido');
       return;
     }
+    setShowConfirmDialog(true);
+  };
+
+  const handleConfirmSearch = () => {
+    setShowConfirmDialog(false);
     toast.success(`Buscando historial para ${searchType.toUpperCase()}: ${searchValue}`);
     setTimeout(() => {
       window.location.href = `/informe?type=${searchType}&value=${searchValue}`;
@@ -275,6 +282,68 @@ export const ReportsPage = () => {
           </Card>
         </div>
       </section>
+
+      {/* Modal de Confirmación de Datos */}
+      <Dialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
+        <DialogContent className="bg-slate-900 border border-purple-500/30 backdrop-blur-xl shadow-2xl shadow-purple-500/10 sm:rounded-2xl max-w-md" data-testid="confirm-search-dialog">
+          <DialogHeader className="text-center sm:text-center">
+            <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center mb-4">
+              <Car className="text-purple-400" size={32} />
+            </div>
+            <DialogTitle className="text-2xl font-bold text-white">
+              Confirma tus datos
+            </DialogTitle>
+            <DialogDescription className="text-gray-400 mt-2">
+              Verifica que la información ingresada sea correcta antes de generar el informe
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="my-4 space-y-4">
+            <div className="bg-white/5 border border-purple-500/20 rounded-xl p-5">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-gray-400 text-sm font-medium">Tipo de búsqueda</span>
+                <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs px-3 py-1 rounded-full font-semibold uppercase">
+                  {searchType}
+                </span>
+              </div>
+              <div className="border-t border-purple-500/10 pt-3">
+                <span className="text-gray-400 text-sm font-medium block mb-1">
+                  {searchType === 'vin' ? 'Número VIN' : 'Número de Placa'}
+                </span>
+                <p className="text-white text-xl font-mono font-bold tracking-wider" data-testid="confirm-search-value">
+                  {searchValue}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start space-x-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4">
+              <AlertCircle className="text-yellow-400 flex-shrink-0 mt-0.5" size={18} />
+              <p className="text-yellow-300/80 text-sm">
+                Asegúrate de que el {searchType === 'vin' ? 'VIN' : 'número de placa'} esté escrito correctamente. Un dato incorrecto puede generar resultados erróneos.
+              </p>
+            </div>
+          </div>
+
+          <DialogFooter className="flex flex-col sm:flex-row gap-3 sm:gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setShowConfirmDialog(false)}
+              className="border-purple-500/30 text-gray-300 hover:bg-purple-500/10 hover:text-white rounded-xl"
+              data-testid="confirm-cancel-btn"
+            >
+              Corregir datos
+            </Button>
+            <Button
+              onClick={handleConfirmSearch}
+              className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl shadow-lg shadow-purple-500/20"
+              data-testid="confirm-search-btn"
+            >
+              <Search className="mr-2" size={16} />
+              Confirmar y Buscar
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
