@@ -21,9 +21,7 @@ const HeroSection = () => {
   const navigate = useNavigate();
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden pt-20" data-testid="hero-section">
-      <div className="absolute inset-0 bg-[#050505]" />
-      <img src={IMAGES.heroBg} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-screen" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#050505]/60 to-[#050505]" />
+      <img src={IMAGES.heroBg} alt="" className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-screen" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 w-full">
         <div className="text-center max-w-4xl mx-auto">
@@ -65,13 +63,13 @@ const HeroSection = () => {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           <div className="relative group">
             <div className="absolute -inset-1 bg-gradient-to-r from-fuchsia-500/20 to-rose-500/20 rounded-3xl blur-xl group-hover:blur-2xl transition-all opacity-60" />
-            <div className="relative bg-[#111111] border border-[#262626] rounded-3xl overflow-hidden p-1">
+            <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden p-1">
               <img src={IMAGES.reportsMockup} alt="Informe Vehicular VERSO" className="w-full h-48 sm:h-56 object-cover rounded-2xl" />
             </div>
           </div>
           <div className="relative group">
             <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400/20 to-blue-500/20 rounded-3xl blur-xl group-hover:blur-2xl transition-all opacity-60" />
-            <div className="relative bg-[#111111] border border-[#262626] rounded-3xl overflow-hidden p-1">
+            <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden p-1">
               <img src={IMAGES.talleresMockup} alt="VERSO Talleres Dashboard" className="w-full h-48 sm:h-56 object-cover rounded-2xl" />
             </div>
           </div>
@@ -96,7 +94,7 @@ const QuickSelection = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* Reports Card */}
-          <Card className="bg-[#111111] border border-[#262626] rounded-3xl p-8 sm:p-10 hover:border-fuchsia-500/30 hover:-translate-y-1 transition-all duration-300 group" data-testid="quick-card-reports">
+          <Card className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 sm:p-10 hover:border-fuchsia-500/30 hover:-translate-y-1 transition-all duration-300 group" data-testid="quick-card-reports">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-fuchsia-500/20 to-rose-500/20 flex items-center justify-center mb-6">
               <Car className="text-fuchsia-400" size={28} />
             </div>
@@ -123,7 +121,7 @@ const QuickSelection = () => {
           </Card>
 
           {/* Talleres Card */}
-          <Card className="bg-[#111111] border border-[#262626] rounded-3xl p-8 sm:p-10 hover:border-cyan-500/30 hover:-translate-y-1 transition-all duration-300 group" data-testid="quick-card-talleres">
+          <Card className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 sm:p-10 hover:border-cyan-500/30 hover:-translate-y-1 transition-all duration-300 group" data-testid="quick-card-talleres">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-blue-500/20 flex items-center justify-center mb-6">
               <Wrench className="text-cyan-400" size={28} />
             </div>
@@ -176,7 +174,7 @@ const ProblemSection = () => {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {problems.map((p, i) => (
-            <Card key={i} className="bg-[#111111] border border-[#262626] rounded-3xl p-8 hover:border-red-500/30 transition-all duration-300" data-testid={`problem-card-${i}`}>
+            <Card key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:border-red-500/30 transition-all duration-300" data-testid={`problem-card-${i}`}>
               <div className="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center mb-5">
                 <p.icon className="text-red-400" size={24} />
               </div>
@@ -234,7 +232,7 @@ const SolutionSection = () => {
           </div>
           <div className="relative group">
             <div className="absolute -inset-2 bg-gradient-to-r from-cyan-400/10 to-blue-500/10 rounded-3xl blur-2xl" />
-            <div className="relative bg-[#111111] border border-[#262626] rounded-3xl overflow-hidden p-1.5">
+            <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden p-1.5">
               <img src={IMAGES.talleresMockup} alt="VERSO Talleres" className="w-full rounded-2xl" />
             </div>
           </div>
@@ -268,7 +266,7 @@ const FeaturesGrid = () => {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((f, i) => (
-            <Card key={i} className="bg-[#111111] border border-[#262626] rounded-3xl p-8 hover:border-cyan-500/20 hover:-translate-y-1 transition-all duration-300" data-testid={`feature-card-${i}`}>
+            <Card key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:border-cyan-500/20 hover:-translate-y-1 transition-all duration-300" data-testid={`feature-card-${i}`}>
               <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 flex items-center justify-center mb-5">
                 <f.icon className="text-cyan-400" size={24} />
               </div>
@@ -300,7 +298,7 @@ const DifferentialModule = ({ icon: Icon, title, desc, benefits, color, reverse 
         ))}
       </ul>
     </div>
-    <div className={`bg-[#111111] border border-[#262626] rounded-3xl p-8 sm:p-10 flex items-center justify-center min-h-[220px]`}>
+    <div className={`bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 sm:p-10 flex items-center justify-center min-h-[220px]`}>
       <Icon className={`${color === 'cyan' ? 'text-cyan-400/30' : 'text-fuchsia-400/30'}`} size={120} strokeWidth={0.7} />
     </div>
   </div>
@@ -375,7 +373,7 @@ const BenefitsSection = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {benefits.map((b, i) => (
-            <Card key={i} className="bg-[#111111] border border-[#262626] rounded-3xl p-8 sm:p-10 hover:border-cyan-500/20 transition-all duration-300" data-testid={`benefit-card-${i}`}>
+            <Card key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 sm:p-10 hover:border-cyan-500/20 transition-all duration-300" data-testid={`benefit-card-${i}`}>
               <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 flex items-center justify-center mb-5">
                 <b.icon className="text-cyan-400" size={24} />
               </div>
@@ -444,7 +442,7 @@ const PlansSection = () => {
               className={`rounded-3xl p-8 sm:p-10 transition-all duration-300 relative ${
                 plan.popular
                   ? 'bg-gradient-to-b from-cyan-400/10 to-[#111111] border-2 border-cyan-400/40 hover:-translate-y-1'
-                  : 'bg-[#111111] border border-[#262626] hover:border-[#404040] hover:-translate-y-1'
+                  : 'bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 hover:-translate-y-1'
               }`}
               data-testid={`plan-card-${plan.name.toLowerCase()}`}
             >
@@ -474,7 +472,7 @@ const PlansSection = () => {
                 className={`w-full rounded-full py-4 font-medium ${
                   plan.popular
                     ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-white hover:opacity-90 shadow-lg shadow-cyan-500/20'
-                    : 'border border-[#262626] text-white hover:bg-white/5 bg-transparent'
+                    : 'border border-white/10 text-white hover:bg-white/5 bg-transparent'
                 }`}
                 data-testid={`plan-btn-${plan.name.toLowerCase()}`}
               >
@@ -508,7 +506,7 @@ const ReportsFeatureSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="relative group order-2 lg:order-1">
             <div className="absolute -inset-2 bg-gradient-to-r from-fuchsia-500/10 to-rose-500/10 rounded-3xl blur-2xl" />
-            <div className="relative bg-[#111111] border border-[#262626] rounded-3xl overflow-hidden p-1.5">
+            <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden p-1.5">
               <img src={IMAGES.reportsMockup} alt="Informe Vehicular" className="w-full rounded-2xl" />
             </div>
           </div>
@@ -567,7 +565,7 @@ const ComingSoonSection = () => {
     <section className="relative py-24 sm:py-32" data-testid="coming-soon-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 bg-white/5 border border-[#262626] rounded-full px-4 py-2 mb-6">
+          <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-6">
             <Sparkles className="text-amber-400" size={14} />
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">Próximamente</span>
           </div>
@@ -605,7 +603,7 @@ const FinalCTA = () => {
   return (
     <section className="relative py-24 sm:py-32" data-testid="final-cta-section">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Card className="bg-[#111111] border border-[#262626] rounded-3xl p-10 sm:p-16 text-center relative overflow-hidden">
+        <Card className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-10 sm:p-16 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-fuchsia-500/5 via-transparent to-cyan-400/5" />
           <div className="relative">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
@@ -643,18 +641,22 @@ const FinalCTA = () => {
 /* ─── HOME PAGE ─── */
 export const Home = () => {
   return (
-    <div className="bg-[#050505]">
-      <HeroSection />
-      <QuickSelection />
-      <ProblemSection />
-      <SolutionSection />
-      <FeaturesGrid />
-      <DifferentialModules />
-      <BenefitsSection />
-      <PlansSection />
-      <ReportsFeatureSection />
-      <ComingSoonSection />
-      <FinalCTA />
+    <div className="relative bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 min-h-screen">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/30 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+      <div className="relative">
+        <HeroSection />
+        <QuickSelection />
+        <ProblemSection />
+        <SolutionSection />
+        <FeaturesGrid />
+        <DifferentialModules />
+        <BenefitsSection />
+        <PlansSection />
+        <ReportsFeatureSection />
+        <ComingSoonSection />
+        <FinalCTA />
+      </div>
     </div>
   );
 };
