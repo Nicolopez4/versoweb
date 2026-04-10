@@ -51,17 +51,14 @@ Build a modern, attractive landing page and product pages for an automotive ecos
 - [DONE] Confirmation dialog before vehicle report search
 - [DONE] Dual search mode: VIN (single field) or PLACA (placa + tipo doc colombiano + número)
 - [DONE] **COMPLETE LANDING REDESIGN** - 11 sections optimized for conversion (Feb 2026):
-  1. Hero "Descubre VERSO" with dual CTAs
+  1. Hero "Descubre VERSO" with dual CTAs + stats cards (+15K talleres, +500K informes, 98% satisfechos, 24/7)
   2. Quick Selection Cards (Reports + Talleres)
-  3. Problem Section (4 pain points for workshops)
-  4. Solution Section (VERSO Talleres)
-  5. Features Grid (6 cards)
-  6. Differential Modules (5 sections: Cotización, Checklist, Seguimiento, QR, Mantenimiento)
-  7. Benefits (stats: +35%, -80%, 3x)
-  8. Plans (Básico free, Profesional $99.000, Enterprise custom)
-  9. Vehicle Reports Section (fuchsia theme with 8 includes)
-  10. Coming Soon (Propietarios + Proveedores)
-  11. Final CTA (dual buttons)
+  3. Talleres Summary (6 feature cards + "Ver todas las funcionalidades" → /talleres)
+  4. Benefits (stats: +35%, -80%, 3x)
+  5. Plans (Básico free, Profesional $99.000, Enterprise custom)
+  6. Vehicle Reports Section (fuchsia theme with 8 includes)
+  7. Coming Soon (Propietarios + Proveedores)
+  8. Final CTA (dual buttons)
 
 ## Prioritized Backlog
 

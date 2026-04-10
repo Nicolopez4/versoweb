@@ -4,10 +4,8 @@ import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import {
   Search, Wrench, FileText, ShieldCheck, ClipboardList, QrCode,
-  CalendarClock, TrendingUp, Users, AlertTriangle, XCircle, Timer,
-  FolderX, CheckCircle, ArrowRight, Zap, BarChart3, Heart,
-  Package, MessageSquare, Star, Clock, Car, RefreshCcw,
-  ChevronRight, Sparkles
+  CalendarClock, TrendingUp, Users, CheckCircle, ArrowRight, Zap, BarChart3, Heart,
+  Package, Star, Clock, Car, RefreshCcw, Sparkles
 } from 'lucide-react';
 
 const IMAGES = {
@@ -59,20 +57,20 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* Split Visual */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-fuchsia-500/20 to-rose-500/20 rounded-3xl blur-xl group-hover:blur-2xl transition-all opacity-60" />
-            <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden p-1">
-              <img src={IMAGES.reportsMockup} alt="Informe Vehicular VERSO" className="w-full h-48 sm:h-56 object-cover rounded-2xl" />
+        {/* Stats Cards */}
+        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+          {[
+            { value: '+15,000', label: 'Talleres activos', icon: Wrench },
+            { value: '+500K', label: 'Informes generados', icon: FileText },
+            { value: '98%', label: 'Clientes satisfechos', icon: Star },
+            { value: '24/7', label: 'Disponibilidad', icon: Zap },
+          ].map((stat, i) => (
+            <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center hover:border-purple-500/30 transition-all duration-300" data-testid={`hero-stat-${i}`}>
+              <stat.icon className="text-purple-400 mx-auto mb-2" size={20} />
+              <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{stat.value}</div>
+              <div className="text-neutral-400 text-xs sm:text-sm mt-1">{stat.label}</div>
             </div>
-          </div>
-          <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400/20 to-blue-500/20 rounded-3xl blur-xl group-hover:blur-2xl transition-all opacity-60" />
-            <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden p-1">
-              <img src={IMAGES.talleresMockup} alt="VERSO Talleres Dashboard" className="w-full h-48 sm:h-56 object-cover rounded-2xl" />
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -152,210 +150,61 @@ const QuickSelection = () => {
   );
 };
 
-/* ─── 3. PROBLEMA (Solo talleres) ─── */
-const ProblemSection = () => {
-  const problems = [
-    { icon: FolderX, title: 'Desorden operativo', desc: 'Órdenes de trabajo en papel, sin trazabilidad ni control de lo que pasa en tu taller.' },
-    { icon: TrendingUp, title: 'Pérdida de ingresos', desc: 'Servicios sin cobrar, cotizaciones olvidadas y oportunidades de venta que se escapan.' },
-    { icon: XCircle, title: 'Mala gestión de clientes', desc: 'Sin seguimiento post-servicio, sin recordatorios y sin fidelización activa.' },
-    { icon: Timer, title: 'Falta de control', desc: 'No sabes cuánto produce cada técnico, cuánto gasta tu taller ni cuáles son tus servicios más rentables.' },
-  ];
-  return (
-    <section className="relative py-24 sm:py-32" data-testid="problem-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-4">El problema</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
-            ¿Tu taller enfrenta estos desafíos?
-          </h2>
-          <p className="text-neutral-400 max-w-2xl mx-auto">
-            La mayoría de talleres pierden tiempo, dinero y clientes por no tener las herramientas adecuadas.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {problems.map((p, i) => (
-            <Card key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:border-red-500/30 transition-all duration-300" data-testid={`problem-card-${i}`}>
-              <div className="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center mb-5">
-                <p.icon className="text-red-400" size={24} />
-              </div>
-              <h3 className="text-lg font-medium text-white mb-2">{p.title}</h3>
-              <p className="text-neutral-400 text-sm leading-relaxed">{p.desc}</p>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ─── 4. SOLUCIÓN ─── */
-const SolutionSection = () => {
+/* ─── 3. RESUMEN VERSO TALLERES ─── */
+const TalleresResumen = () => {
   const navigate = useNavigate();
-  return (
-    <section className="relative py-24 sm:py-32" data-testid="solution-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-4">La solución</p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-6">
-              VERSO Talleres:{' '}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">
-                el software que tu taller necesita
-              </span>
-            </h2>
-            <p className="text-neutral-400 text-base mb-8 leading-relaxed">
-              Una plataforma integral diseñada para talleres automotrices que quieren crecer. Gestiona órdenes, 
-              clientes, inventario, cotizaciones y mucho más desde un solo lugar.
-            </p>
-            <div className="space-y-4 mb-10">
-              {[
-                'Órdenes de trabajo 100% digitales',
-                'CRM automotriz con seguimiento automático',
-                'Control de inventario y repuestos',
-                'Cotización directa con proveedores',
-                'Reportes de rendimiento en tiempo real'
-              ].map((item) => (
-                <div key={item} className="flex items-start gap-3">
-                  <CheckCircle className="text-cyan-400 mt-0.5 flex-shrink-0" size={18} />
-                  <span className="text-neutral-300 text-sm">{item}</span>
-                </div>
-              ))}
-            </div>
-            <Button
-              onClick={() => navigate('/talleres')}
-              className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 text-base shadow-lg shadow-cyan-500/20"
-              data-testid="solution-cta"
-            >
-              Probar VERSO Talleres gratis
-              <ArrowRight className="ml-2" size={18} />
-            </Button>
-          </div>
-          <div className="relative group">
-            <div className="absolute -inset-2 bg-gradient-to-r from-cyan-400/10 to-blue-500/10 rounded-3xl blur-2xl" />
-            <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden p-1.5">
-              <img src={IMAGES.talleresMockup} alt="VERSO Talleres" className="w-full rounded-2xl" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ─── 5. FUNCIONALIDADES GRID ─── */
-const FeaturesGrid = () => {
-  const features = [
-    { icon: ClipboardList, title: 'Órdenes de Trabajo', desc: 'Crea, asigna y da seguimiento a cada servicio desde recepción hasta entrega.' },
-    { icon: Users, title: 'Gestión de Clientes', desc: 'CRM automotriz con historial, recordatorios y comunicación directa.' },
-    { icon: Package, title: 'Control de Inventario', desc: 'Gestiona repuestos e insumos con alertas de stock bajo y reposición automática.' },
-    { icon: BarChart3, title: 'Reportes y Analytics', desc: 'Visualiza el rendimiento de tu taller con métricas y dashboards en tiempo real.' },
-    { icon: CalendarClock, title: 'Agenda de Citas', desc: 'Calendario inteligente que optimiza tu agenda y reduce tiempos muertos.' },
-    { icon: MessageSquare, title: 'Comunicación', desc: 'Notificaciones automáticas a clientes sobre el estado de su vehículo.' },
+  const highlights = [
+    { icon: ClipboardList, title: 'Órdenes de Trabajo', desc: 'Digitales, con seguimiento de estados y asignación a técnicos.' },
+    { icon: Users, title: 'Gestión de Clientes', desc: 'CRM automotriz con historial, recordatorios y fidelización.' },
+    { icon: Package, title: 'Inventario y Repuestos', desc: 'Control de stock con alertas y cotización directa a proveedores.' },
+    { icon: BarChart3, title: 'Reportes y Analytics', desc: 'Dashboards en tiempo real para medir el rendimiento de tu taller.' },
+    { icon: QrCode, title: 'Código QR Vehicular', desc: 'Historial de servicios accesible desde un QR único por vehículo.' },
+    { icon: CalendarClock, title: 'Planes de Mantenimiento', desc: 'Recordatorios automáticos que fidelizan a tus clientes.' },
   ];
   return (
-    <section className="relative py-24 sm:py-32" data-testid="features-grid-section">
+    <section className="relative py-24 sm:py-32" data-testid="talleres-resumen-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-4">Funcionalidades</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-4">VERSO Talleres</p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
-            Todo lo que necesitas, en un solo lugar
+            Digitaliza tu taller con{' '}
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">
+              tecnología que funciona
+            </span>
           </h2>
           <p className="text-neutral-400 max-w-2xl mx-auto">
-            Herramientas diseñadas específicamente para la operación diaria de talleres automotrices.
+            Software completo para talleres mecánicos. Gestiona órdenes, clientes, inventario y mucho más.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((f, i) => (
-            <Card key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:border-cyan-500/20 hover:-translate-y-1 transition-all duration-300" data-testid={`feature-card-${i}`}>
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 flex items-center justify-center mb-5">
-                <f.icon className="text-cyan-400" size={24} />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+          {highlights.map((h, i) => (
+            <Card key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-7 hover:border-cyan-500/30 hover:-translate-y-1 transition-all duration-300" data-testid={`talleres-highlight-${i}`}>
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 flex items-center justify-center mb-4">
+                <h.icon className="text-cyan-400" size={22} />
               </div>
-              <h3 className="text-lg font-medium text-white mb-2">{f.title}</h3>
-              <p className="text-neutral-400 text-sm leading-relaxed">{f.desc}</p>
+              <h3 className="text-base font-medium text-white mb-1.5">{h.title}</h3>
+              <p className="text-neutral-400 text-sm leading-relaxed">{h.desc}</p>
             </Card>
           ))}
         </div>
-      </div>
-    </section>
-  );
-};
 
-/* ─── 6. MÓDULOS DIFERENCIALES ─── */
-const DifferentialModule = ({ icon: Icon, title, desc, benefits, color, reverse }) => (
-  <div className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center ${reverse ? 'lg:[&>*:first-child]:order-2' : ''}`}>
-    <div>
-      <div className={`w-12 h-12 rounded-2xl ${color === 'cyan' ? 'bg-cyan-400/15' : 'bg-fuchsia-500/15'} flex items-center justify-center mb-5`}>
-        <Icon className={color === 'cyan' ? 'text-cyan-400' : 'text-fuchsia-400'} size={24} />
-      </div>
-      <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-white mb-3">{title}</h3>
-      <p className="text-neutral-400 mb-6 leading-relaxed">{desc}</p>
-      <ul className="space-y-3">
-        {benefits.map((b) => (
-          <li key={b} className="flex items-start gap-3 text-sm text-neutral-300">
-            <CheckCircle className={`${color === 'cyan' ? 'text-cyan-400' : 'text-fuchsia-400'} flex-shrink-0 mt-0.5`} size={16} />
-            {b}
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div className={`bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 sm:p-10 flex items-center justify-center min-h-[220px]`}>
-      <Icon className={`${color === 'cyan' ? 'text-cyan-400/30' : 'text-fuchsia-400/30'}`} size={120} strokeWidth={0.7} />
-    </div>
-  </div>
-);
-
-const DifferentialModules = () => {
-  const modules = [
-    {
-      icon: MessageSquare, title: 'Cotización con proveedores',
-      desc: 'Solicita cotizaciones directamente desde la orden de trabajo. Compara precios, selecciona proveedores y agiliza la compra de repuestos sin salir de la plataforma.',
-      benefits: ['Cotizaciones en tiempo real', 'Comparación de precios automática', 'Historial de compras por proveedor'],
-      color: 'cyan', reverse: false,
-    },
-    {
-      icon: ClipboardList, title: 'Checklist de calidad',
-      desc: 'Asegura la calidad de cada servicio con listas de verificación configurables. Cada técnico marca los pasos completados y se genera evidencia automática.',
-      benefits: ['Checklists personalizables por servicio', 'Evidencia fotográfica integrada', 'Control de calidad certificado'],
-      color: 'cyan', reverse: true,
-    },
-    {
-      icon: Clock, title: 'Seguimiento en tiempo real',
-      desc: 'Tus clientes pueden ver el estado de su vehículo en cualquier momento. Transparencia total que genera confianza y reduce llamadas innecesarias.',
-      benefits: ['Notificaciones automáticas por WhatsApp', 'Portal de seguimiento para clientes', 'Actualizaciones en cada etapa del servicio'],
-      color: 'cyan', reverse: false,
-    },
-    {
-      icon: QrCode, title: 'Código QR vehicular',
-      desc: 'Cada vehículo registrado en VERSO tiene su propio código QR con acceso al historial completo de servicios. Perfecto para generar confianza en la reventa.',
-      benefits: ['QR único por vehículo', 'Historial de servicios accesible', 'Aumenta el valor del vehículo'],
-      color: 'cyan', reverse: true,
-    },
-    {
-      icon: RefreshCcw, title: 'Planes de mantenimiento',
-      desc: 'Configura planes de mantenimiento preventivo para los vehículos de tus clientes. El sistema envía recordatorios automáticos cuando toca el siguiente servicio.',
-      benefits: ['Recordatorios automáticos', 'Planes personalizados por vehículo', 'Fidelización de clientes garantizada'],
-      color: 'cyan', reverse: false,
-    },
-  ];
-  return (
-    <section className="relative py-24 sm:py-32" data-testid="modules-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-4">Módulos diferenciales</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
-            Lo que hace a VERSO Talleres{' '}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">único</span>
-          </h2>
+          <Button
+            onClick={() => navigate('/talleres')}
+            className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 text-base shadow-lg shadow-cyan-500/20"
+            data-testid="talleres-ver-mas-btn"
+          >
+            Ver todas las funcionalidades
+            <ArrowRight className="ml-2" size={18} />
+          </Button>
         </div>
-        {modules.map((m, i) => (
-          <DifferentialModule key={i} {...m} />
-        ))}
       </div>
     </section>
   );
 };
 
-/* ─── 7. BENEFICIOS ─── */
+/* ─── 4. BENEFICIOS ─── */
 const BenefitsSection = () => {
   const benefits = [
     { icon: TrendingUp, title: 'Más ingresos', desc: 'Aumenta tu facturación con cotizaciones rápidas, seguimiento de servicios y planes de mantenimiento que generan recurrencia.', stat: '+35%', statLabel: 'ingresos promedio' },
@@ -647,10 +496,7 @@ export const Home = () => {
       <div className="relative">
         <HeroSection />
         <QuickSelection />
-        <ProblemSection />
-        <SolutionSection />
-        <FeaturesGrid />
-        <DifferentialModules />
+        <TalleresResumen />
         <BenefitsSection />
         <PlansSection />
         <ReportsFeatureSection />
