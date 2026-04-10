@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 
 export const TalleresPage = () => {
   const handleDownload = () => {
-    toast.success('Preparando descarga de VERSO Talleres (AUTOPRO)...');
+    toast.success('Preparando descarga de VERSO Talleres...');
   };
 
   const problems = [
@@ -117,7 +117,7 @@ export const TalleresPage = () => {
             <div>
               <div className="inline-flex items-center space-x-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full px-4 py-2 mb-6">
                 <Wrench className="text-cyan-400" size={16} />
-                <span className="text-cyan-300 text-sm font-medium">VERSO TALLERES - AUTOPRO</span>
+                <span className="text-cyan-300 text-sm font-medium">VERSO TALLERES</span>
               </div>
               <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
                 Digitaliza tu taller
@@ -138,7 +138,7 @@ export const TalleresPage = () => {
                   className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white px-8 py-6 text-lg rounded-xl shadow-lg"
                 >
                   <Download className="mr-2" size={20} />
-                  Descargar AUTOPRO
+                  Descargar VERSO Talleres
                 </Button>
                 <Button 
                   size="lg"
@@ -173,7 +173,7 @@ export const TalleresPage = () => {
       <section className="relative py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">Problemáticas que AUTOPRO Soluciona</h2>
+            <h2 className="text-4xl font-bold text-white mb-4">Problemáticas que VERSO Talleres Soluciona</h2>
             <p className="text-gray-400 text-lg">Desarrollado para los desafíos del taller moderno</p>
           </div>
 
@@ -260,7 +260,7 @@ export const TalleresPage = () => {
               className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white px-12 py-6 text-lg rounded-xl"
             >
               <Download className="mr-2" size={20} />
-              Descargar AUTOPRO Gratis
+              Descargar VERSO Talleres Gratis
             </Button>
             <p className="text-gray-400 text-sm mt-4">
               30 días de prueba • Sin tarjeta de crédito

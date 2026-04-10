@@ -24,9 +24,7 @@ export const Header = () => {
 
   const solutions = [
     { name: 'App Talleres Mecánicos', path: '/talleres', description: 'Gestión integral para tu taller' },
-    { name: 'App Proveedores', path: '/proveedores', description: 'Conecta con miles de talleres' },
-    { name: 'App Propietarios', path: '/propietarios', description: 'Gestiona tu vehículo fácilmente' },
-    { name: 'Plataforma Web', path: '/plataforma', description: 'Acceso desde cualquier lugar' }
+    { name: 'Informes Vehiculares', path: '/reportes', description: 'Consulta el historial de cualquier vehículo' },
   ];
 
   return (
