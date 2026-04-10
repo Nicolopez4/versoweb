@@ -34,7 +34,7 @@ Build a modern, attractive landing page and product pages for an automotive ecos
 - [DONE] Premium InformeVehicularPage with mock data (summary cards, timeline, accidents, fines, owners)
 - [DONE] Dropdown menu for products under "SOLUCIONES"
 - [DONE] Confirmation dialog before vehicle report search (VIN/PLACA verification) - Feb 2026
-- [DONE] Updated search form: now requires Placa + Tipo de documento colombiano (CC, CE, TI, PA, NIT) + Número de documento - Feb 2026
+- [DONE] Updated search form: dual mode with toggle - VIN (single field) or PLACA (placa + tipo documento colombiano CC/CE/TI/PA/NIT + número documento) - Feb 2026
 - [DONE] Confirmation modal updated to show all three fields (placa, tipo doc, número doc) - Feb 2026
 
 ## Prioritized Backlog
