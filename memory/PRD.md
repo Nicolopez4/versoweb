@@ -10,32 +10,58 @@ Build a modern, attractive landing page and product pages for an automotive ecos
 - Insurance companies checking vehicle claims
 
 ## Core Requirements
-- Premium, modern design (glass-morphism, shadows, dark theme)
+- Premium, modern SaaS design (dark theme #050505, glass-morphism, rounded-3xl cards)
+- Dual-product focus: Reports (fuchsia/rose) + Talleres (cyan/blue)
 - Multi-page routing for all VERSO products
 - No "CARFAX" references ever
 - Frontend-only with mock data (user explicitly requested no backend)
 - Spanish language throughout
+- Mobile-first responsive design
+
+## Design System
+- Fonts: Outfit (headings), Satoshi (body)
+- Reports: bg-gradient-to-r from-fuchsia-500 to-rose-500
+- Talleres: bg-gradient-to-r from-cyan-400 to-blue-500
+- Background: #050505, Surface: #111111, Borders: #262626
+- Cards: rounded-3xl, 1px borders
+- Buttons: rounded-full, gradient fills
 
 ## Architecture
 ```
 /app/frontend/src/
-  components/ - Header, Footer, HeroSection, etc.
-  pages/ - Home, ReportsPage, InformeVehicularPage, TalleresPage, etc.
-  data/ - mock.js (mock copy data)
-  components/ui/ - shadcn/ui components
+  pages/
+    Home.jsx (11-section landing: Hero, Quick Selection, Problem, Solution, Features, Modules, Benefits, Plans, Reports, Coming Soon, Final CTA)
+    ReportsPage.jsx (Dual VIN/PLACA search + confirmation dialog)
+    InformeVehicularPage.jsx (Vehicle history report with mock data)
+    TalleresPage.jsx, ProveedoresPage.jsx, PropietariosPage.jsx, PlataformaPage.jsx, FAQPage.jsx
+  components/
+    Header.jsx (scroll-aware, transparent→solid), Footer.jsx
+    ui/ (shadcn components)
+  data/mock.js
 ```
 
 ## What's Been Implemented
-- [DONE] Landing page with shadcn/ui components
+- [DONE] Initial landing page setup
 - [DONE] Multi-page routing (Home, Reports, Talleres, Proveedores, Propietarios, Plataforma, FAQ)
 - [DONE] Scroll-aware header with "INGRESAR" CTA
 - [DONE] Content populated from user-provided Word document
 - [DONE] Custom logo (without "SOFTECH")
-- [DONE] Premium InformeVehicularPage with mock data (summary cards, timeline, accidents, fines, owners)
+- [DONE] Premium InformeVehicularPage with mock data
 - [DONE] Dropdown menu for products under "SOLUCIONES"
-- [DONE] Confirmation dialog before vehicle report search (VIN/PLACA verification) - Feb 2026
-- [DONE] Updated search form: dual mode with toggle - VIN (single field) or PLACA (placa + tipo documento colombiano CC/CE/TI/PA/NIT + número documento) - Feb 2026
-- [DONE] Confirmation modal updated to show all three fields (placa, tipo doc, número doc) - Feb 2026
+- [DONE] Confirmation dialog before vehicle report search
+- [DONE] Dual search mode: VIN (single field) or PLACA (placa + tipo doc colombiano + número)
+- [DONE] **COMPLETE LANDING REDESIGN** - 11 sections optimized for conversion (Feb 2026):
+  1. Hero "Descubre VERSO" with dual CTAs
+  2. Quick Selection Cards (Reports + Talleres)
+  3. Problem Section (4 pain points for workshops)
+  4. Solution Section (VERSO Talleres)
+  5. Features Grid (6 cards)
+  6. Differential Modules (5 sections: Cotización, Checklist, Seguimiento, QR, Mantenimiento)
+  7. Benefits (stats: +35%, -80%, 3x)
+  8. Plans (Básico free, Profesional $99.000, Enterprise custom)
+  9. Vehicle Reports Section (fuchsia theme with 8 includes)
+  10. Coming Soon (Propietarios + Proveedores)
+  11. Final CTA (dual buttons)
 
 ## Prioritized Backlog
 
@@ -46,3 +72,4 @@ Build a modern, attractive landing page and product pages for an automotive ecos
 ### P2 - Future
 - Real backend search logic for VIN and License Plate
 - User authentication for "INGRESAR" button
+- Contact form functionality for "CONTACTANOS" button
