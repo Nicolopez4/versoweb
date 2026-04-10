@@ -66,8 +66,9 @@ export const Header = () => {
               
               {/* Dropdown Menu */}
               {showSolutionsMenu && (
-                <div className="absolute top-full left-0 mt-2 w-80 bg-slate-900/95 backdrop-blur-xl border border-purple-500/30 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-                  <div className="p-2">
+                <div className="absolute top-full left-0 pt-2 w-80">
+                  <div className="bg-slate-900/95 backdrop-blur-xl border border-purple-500/30 rounded-2xl shadow-2xl overflow-hidden">
+                    <div className="p-2">
                     {solutions.map((solution, index) => (
                       <Link
                         key={index}
@@ -87,6 +88,7 @@ export const Header = () => {
                         </div>
                       </Link>
                     ))}
+                    </div>
                   </div>
                 </div>
               )}
