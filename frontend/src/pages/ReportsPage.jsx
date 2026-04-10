@@ -2,18 +2,38 @@ import React, { useState } from 'react';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../components/ui/dialog';
-import { Search, FileText, CheckCircle, Shield, Clock, BarChart, Database, Award, TrendingUp, AlertCircle, Car } from 'lucide-react';
+import { Search, FileText, CheckCircle, Shield, Clock, BarChart, Database, Award, TrendingUp, AlertCircle, Car, IdCard } from 'lucide-react';
 import { toast } from 'sonner';
 
+const tiposDocumento = [
+  { value: 'CC', label: 'Cédula de Ciudadanía' },
+  { value: 'CE', label: 'Cédula de Extranjería' },
+  { value: 'TI', label: 'Tarjeta de Identidad' },
+  { value: 'PA', label: 'Pasaporte' },
+  { value: 'NIT', label: 'NIT' },
+];
+
 export const ReportsPage = () => {
-  const [searchType, setSearchType] = useState('vin');
-  const [searchValue, setSearchValue] = useState('');
+  const [placa, setPlaca] = useState('');
+  const [tipoDoc, setTipoDoc] = useState('');
+  const [numeroDoc, setNumeroDoc] = useState('');
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
 
+  const tipoDocLabel = tiposDocumento.find(t => t.value === tipoDoc)?.label || '';
+
   const handleSearch = () => {
-    if (!searchValue.trim()) {
-      toast.error('Por favor ingresa un VIN o PLACA válido');
+    if (!placa.trim()) {
+      toast.error('Por favor ingresa la placa del vehículo');
+      return;
+    }
+    if (!tipoDoc) {
+      toast.error('Por favor selecciona el tipo de documento');
+      return;
+    }
+    if (!numeroDoc.trim()) {
+      toast.error('Por favor ingresa el número de documento');
       return;
     }
     setShowConfirmDialog(true);
@@ -21,9 +41,9 @@ export const ReportsPage = () => {
 
   const handleConfirmSearch = () => {
     setShowConfirmDialog(false);
-    toast.success(`Buscando historial para ${searchType.toUpperCase()}: ${searchValue}`);
+    toast.success(`Buscando historial para placa: ${placa.toUpperCase()}`);
     setTimeout(() => {
-      window.location.href = `/informe?type=${searchType}&value=${searchValue}`;
+      window.location.href = `/informe?placa=${encodeURIComponent(placa)}&tipoDoc=${tipoDoc}&numDoc=${encodeURIComponent(numeroDoc)}`;
     }, 1500);
   };
 
@@ -108,47 +128,69 @@ export const ReportsPage = () => {
           {/* Search Box */}
           <div className="max-w-2xl mx-auto">
             <Card className="bg-white/5 backdrop-blur-sm border-purple-500/20 p-8">
-              <div className="flex space-x-2 mb-6">
-                <Button
-                  onClick={() => setSearchType('vin')}
-                  className={`flex-1 rounded-xl transition-all duration-300 ${
-                    searchType === 'vin'
-                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg'
-                      : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-                  }`}
-                >
-                  BUSCAR POR VIN
-                </Button>
-                <Button
-                  onClick={() => setSearchType('placa')}
-                  className={`flex-1 rounded-xl transition-all duration-300 ${
-                    searchType === 'placa'
-                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg'
-                      : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
-                  }`}
-                >
-                  BUSCAR POR PLACA
-                </Button>
-              </div>
+              <div className="space-y-5">
+                {/* Placa */}
+                <div>
+                  <label className="text-gray-300 text-sm font-medium mb-2 block text-left">Placa del vehículo</label>
+                  <Input
+                    type="text"
+                    placeholder="Ej: ABC-123"
+                    value={placa}
+                    onChange={(e) => setPlaca(e.target.value.toUpperCase())}
+                    className="bg-white/10 border-purple-500/30 text-white placeholder:text-gray-500 h-14 text-lg rounded-xl focus:border-purple-500 focus:ring-purple-500 uppercase tracking-widest font-mono"
+                    data-testid="search-placa-input"
+                  />
+                </div>
 
-              <div className="relative mb-6">
-                <Input
-                  type="text"
-                  placeholder={searchType === 'vin' ? 'Ingresa el VIN del vehículo' : 'Ingresa la PLACA del vehículo'}
-                  value={searchValue}
-                  onChange={(e) => setSearchValue(e.target.value)}
-                  onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-                  className="bg-white/10 border-purple-500/30 text-white placeholder:text-gray-500 h-14 text-lg rounded-xl focus:border-purple-500 focus:ring-purple-500"
-                />
+                {/* Tipo de documento + Número */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-gray-300 text-sm font-medium mb-2 block text-left">Tipo de documento</label>
+                    <Select value={tipoDoc} onValueChange={setTipoDoc}>
+                      <SelectTrigger
+                        className="bg-white/10 border-purple-500/30 text-white h-14 text-base rounded-xl focus:border-purple-500 focus:ring-purple-500 [&>span]:text-gray-500 data-[state=open]:border-purple-500"
+                        data-testid="search-tipo-doc-select"
+                      >
+                        <SelectValue placeholder="Seleccionar..." />
+                      </SelectTrigger>
+                      <SelectContent className="bg-slate-900 border-purple-500/30">
+                        {tiposDocumento.map((tipo) => (
+                          <SelectItem
+                            key={tipo.value}
+                            value={tipo.value}
+                            className="text-white focus:bg-purple-500/20 focus:text-white cursor-pointer"
+                          >
+                            {tipo.value} - {tipo.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="text-gray-300 text-sm font-medium mb-2 block text-left">Número de documento</label>
+                    <Input
+                      type="text"
+                      placeholder="Ej: 1234567890"
+                      value={numeroDoc}
+                      onChange={(e) => setNumeroDoc(e.target.value)}
+                      className="bg-white/10 border-purple-500/30 text-white placeholder:text-gray-500 h-14 text-base rounded-xl focus:border-purple-500 focus:ring-purple-500"
+                      data-testid="search-numero-doc-input"
+                    />
+                  </div>
+                </div>
+
+                {/* Botón buscar */}
                 <Button
                   onClick={handleSearch}
-                  className="absolute right-2 top-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 h-10 px-6 rounded-lg"
+                  className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 h-14 text-lg rounded-xl shadow-lg shadow-purple-500/20"
+                  data-testid="search-submit-btn"
                 >
-                  <Search size={18} />
+                  <Search className="mr-2" size={20} />
+                  Consultar Historial Vehicular
                 </Button>
               </div>
               
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-400 text-sm mt-4 text-center">
                 Consulta el historial completo almacenado en la nube de VERSO
               </p>
             </Card>
@@ -299,19 +341,31 @@ export const ReportsPage = () => {
           </DialogHeader>
 
           <div className="my-4 space-y-4">
-            <div className="bg-white/5 border border-purple-500/20 rounded-xl p-5">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-gray-400 text-sm font-medium">Tipo de búsqueda</span>
-                <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs px-3 py-1 rounded-full font-semibold uppercase">
-                  {searchType}
+            <div className="bg-white/5 border border-purple-500/20 rounded-xl p-5 space-y-4">
+              {/* Placa */}
+              <div className="flex items-center justify-between">
+                <span className="text-gray-400 text-sm font-medium">Placa del vehículo</span>
+                <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs px-3 py-1 rounded-full font-semibold">
+                  PLACA
                 </span>
               </div>
-              <div className="border-t border-purple-500/10 pt-3">
-                <span className="text-gray-400 text-sm font-medium block mb-1">
-                  {searchType === 'vin' ? 'Número VIN' : 'Número de Placa'}
-                </span>
-                <p className="text-white text-xl font-mono font-bold tracking-wider" data-testid="confirm-search-value">
-                  {searchValue}
+              <p className="text-white text-2xl font-mono font-bold tracking-widest" data-testid="confirm-placa-value">
+                {placa}
+              </p>
+
+              <div className="border-t border-purple-500/10 pt-4">
+                <div className="flex items-center space-x-2 mb-1">
+                  <IdCard className="text-purple-400" size={16} />
+                  <span className="text-gray-400 text-sm font-medium">Documento de identidad</span>
+                </div>
+                <div className="flex items-center justify-between mt-2">
+                  <div>
+                    <span className="text-purple-300 text-xs font-semibold bg-purple-500/20 px-2 py-0.5 rounded-full">{tipoDoc}</span>
+                    <span className="text-gray-500 text-xs ml-2">{tipoDocLabel}</span>
+                  </div>
+                </div>
+                <p className="text-white text-lg font-mono font-bold tracking-wider mt-2" data-testid="confirm-doc-value">
+                  {numeroDoc}
                 </p>
               </div>
             </div>
@@ -319,7 +373,7 @@ export const ReportsPage = () => {
             <div className="flex items-start space-x-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4">
               <AlertCircle className="text-yellow-400 flex-shrink-0 mt-0.5" size={18} />
               <p className="text-yellow-300/80 text-sm">
-                Asegúrate de que el {searchType === 'vin' ? 'VIN' : 'número de placa'} esté escrito correctamente. Un dato incorrecto puede generar resultados erróneos.
+                Asegúrate de que la placa y el número de documento estén escritos correctamente. Datos incorrectos pueden generar resultados erróneos.
               </p>
             </div>
           </div>

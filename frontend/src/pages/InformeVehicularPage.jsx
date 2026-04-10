@@ -8,8 +8,9 @@ import { toast } from 'sonner';
 export const InformeVehicularPage = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const searchType = searchParams.get('type') || 'VIN';
-  const searchValue = searchParams.get('value') || 'ABC123';
+  const placa = searchParams.get('placa') || 'ABC-123';
+  const tipoDoc = searchParams.get('tipoDoc') || 'CC';
+  const numDoc = searchParams.get('numDoc') || '1234567890';
 
   // Datos quemados del vehículo
   const vehicleData = {
@@ -18,13 +19,14 @@ export const InformeVehicularPage = () => {
     modelo: 'Corolla Cross',
     año: 2021,
     vin: 'JTDEPRAE5LJ051234',
-    placa: searchValue,
+    placa: placa,
     combustible: 'Gasolina',
     cilindraje: '2.0L',
     transmision: 'Automática CVT',
     kilometraje: '98,450 km',
     ultimoReporte: '10 de Enero, 2025',
-    color: 'Gris Plata'
+    color: 'Gris Plata',
+    consultadoPor: { tipoDoc, numDoc }
   };
 
   const resumenEstado = [
