@@ -12,7 +12,6 @@ import { ProveedoresPage } from "./pages/ProveedoresPage";
 import { PropietariosPage } from "./pages/PropietariosPage";
 import { PlataformaPage } from "./pages/PlataformaPage";
 import { FAQPage } from "./pages/FAQPage";
-import { FAQSection } from "./components/FAQSection";
 
 function App() {
   return (
