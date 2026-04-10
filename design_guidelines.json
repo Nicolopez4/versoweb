@@ -1,0 +1,132 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) / Premium SaaS Hybrid",
+  "domain": "Automotive Ecosystem SaaS (B2C & B2B)",
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "import_url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap",
+      "fallback": "sans-serif",
+      "rules": "Must use tight letter spacing (tracking-tight or tracking-tighter). Never use Inter for headings."
+    },
+    "body": {
+      "family": "Satoshi, sans-serif",
+      "import_url": "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap",
+      "fallback": "sans-serif",
+      "rules": "Use for all body text. Maintain readable line height (leading-relaxed)."
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-medium tracking-tight",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base text-neutral-400",
+      "overline": "text-xs font-semibold uppercase tracking-[0.2em]"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#050505",
+      "surface": "#111111",
+      "surface_elevated": "#1A1A1A"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A3A3A3",
+      "muted": "#737373"
+    },
+    "border": {
+      "default": "#262626",
+      "subtle": "#1A1A1A",
+      "glow_reports": "rgba(217, 70, 239, 0.3)",
+      "glow_talleres": "rgba(14, 165, 233, 0.3)"
+    },
+    "brand_reports": {
+      "name": "General/Reports",
+      "primary": "#D946EF",
+      "secondary": "#C026D3",
+      "gradient": "bg-gradient-to-r from-fuchsia-500 to-rose-500",
+      "text_gradient": "bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-400 to-rose-400"
+    },
+    "brand_talleres": {
+      "name": "Talleres Software",
+      "primary": "#0EA5E9",
+      "secondary": "#0284C7",
+      "gradient": "bg-gradient-to-r from-cyan-400 to-blue-500",
+      "text_gradient": "bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400"
+    }
+  },
+  "layout_and_spacing": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_padding": "py-24 sm:py-32",
+    "bento_grid": {
+      "gap": "gap-6 sm:gap-8",
+      "pattern": "Asymmetrical. Combine col-span-12, col-span-8, and col-span-4 for tension."
+    },
+    "cards": {
+      "padding": "p-8 sm:p-10",
+      "radius": "rounded-3xl",
+      "surface": "bg-[#111111] border border-[#262626]",
+      "hover": "hover:border-[#404040] hover:-translate-y-1 transition-all duration-300"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary_reports": "bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4",
+      "primary_talleres": "bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4",
+      "outline": "border border-[#262626] text-white hover:bg-white/5 rounded-full px-8 py-4"
+    },
+    "header": {
+      "style": "fixed top-0 w-full z-50 backdrop-blur-xl bg-black/60 border-b border-white/10"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "sizing": "w-6 h-6 for standard, w-10 h-10 for hero/features"
+    }
+  },
+  "media": {
+    "images": {
+      "hero_bg_split": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/be8972e1-9b2a-40a0-99d4-1b2efed42d9e/images/f28605a95e857a4bd43b88a9cc496d289a68e6d150160382b7645d8da3ac8ce0.png",
+        "description": "Abstract diagonal split background (Fuchsia/Cyan) for Hero section",
+        "usage": "Hero section background with absolute positioning and opacity-40"
+      },
+      "reports_mockup": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/be8972e1-9b2a-40a0-99d4-1b2efed42d9e/images/d462038b24a2526de16a0850a77aed99417480fc7fc4b69fd4e02c5c1e9d455f.png",
+        "description": "Vehicle History Report glowing UI Mockup",
+        "usage": "Use in the Quick Selection Card or Vehicle Reports specific section"
+      },
+      "talleres_mockup": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/be8972e1-9b2a-40a0-99d4-1b2efed42d9e/images/2e12887320a433f4b237f9545c53fe3eccc2e6ab72703adb1819dbd78bb4a6e7.png",
+        "description": "Workshop Dashboard modern glowing Mockup",
+        "usage": "Use in the Quick Selection Card or Solution Section for VERSO Talleres"
+      },
+      "dashboard_night": {
+        "url": "https://images.unsplash.com/photo-1611760411635-d177d86ac2ba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHxzcG9ydHMlMjBjYXIlMjBkYXNoYm9hcmQlMjBuaWdodHxlbnwwfHx8fDE3NzU4Mzk3ODh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Dark car dashboard glowing speedometer",
+        "usage": "Background or visual element for the Reports or Vehicles segment"
+      },
+      "workshop_mechanic": {
+        "url": "https://images.unsplash.com/photo-1727893446526-eeb4c481a877?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBhdXRvJTIwd29ya3Nob3AlMjBtZWNoYW5pYyUyMHRhYmxldHxlbnwwfHx8fDE3NzU4Mzk3ODh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern workshop mechanic using tablet",
+        "usage": "Visual for VERSO Talleres features or problem section"
+      }
+    }
+  },
+  "testing": {
+    "rules": "All interactive elements, buttons, links, and forms MUST include data-testid. Use kebab-case.",
+    "examples": ["data-testid='hero-cta-reports'", "data-testid='hero-cta-talleres'", "data-testid='pricing-plan-pro'"]
+  },
+  "instructions_to_main_agent": [
+    "This is a dual-focus SaaS landing page. The primary challenge is maintaining visual cohesion while clearly separating the two products.",
+    "Implement EXACTLY 11 sections in order: 1. Hero (Dual CTAs), 2. Quick Selection Cards (2 cards), 3. Problem Section (4 pain points for workshops), 4. Solution Section (VERSO Talleres), 5. Features Grid (Icons), 6. Differential Modules (5 sections: Cotizacion, Checklist, Seguimiento, QR, Mantenimiento), 7. Benefits, 8. Pricing Plans (3 tiers), 9. Vehicle Reports Section, 10. Coming Soon (Propietarios + Proveedores), 11. Final CTA (Dual buttons).",
+    "Use the fuchsia/rose gradient strictly for VERSO Reports.",
+    "Use the cyan/blue gradient strictly for VERSO Talleres.",
+    "Build custom HTML/Tailwind for complex grids (Bento) and use Shadcn for smaller UI elements.",
+    "Add 'dark' class to the main html/body or wrapper to enforce dark mode. Set the background to #050505.",
+    "Include framer-motion for scroll reveals and hover micro-interactions.",
+    "Do not use generic fully rounded cards everywhere; use structural bento grids with 1px borders.",
+    "Embed the imported fonts correctly in index.css or equivalent.",
+    "Never use via.placeholder.com or similar for images. Use the provided media URLs."
+  ]
+}
