@@ -1,75 +1,129 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
 import {
-  Search, Wrench, FileText, ShieldCheck, ClipboardList, QrCode,
-  CalendarClock, TrendingUp, Users, CheckCircle, ArrowRight, Zap, BarChart3, Heart,
-  Package, Star, Clock, Car, RefreshCcw, Sparkles
+  ClipboardList, Users, Package, BarChart3, Wrench, ShieldCheck,
+  CheckCircle, ArrowRight, FileText, AlertTriangle, ChevronDown,
+  MessageSquare, QrCode, RefreshCcw, Clock, Eye, Smartphone,
+  TrendingUp, Star, Mail, ArrowDown
 } from 'lucide-react';
 
-const IMAGES = {
-  heroBg: 'https://static.prod-images.emergentagent.com/jobs/be8972e1-9b2a-40a0-99d4-1b2efed42d9e/images/f28605a95e857a4bd43b88a9cc496d289a68e6d150160382b7645d8da3ac8ce0.png',
-  reportsMockup: 'https://static.prod-images.emergentagent.com/jobs/be8972e1-9b2a-40a0-99d4-1b2efed42d9e/images/d462038b24a2526de16a0850a77aed99417480fc7fc4b69fd4e02c5c1e9d455f.png',
-  talleresMockup: 'https://static.prod-images.emergentagent.com/jobs/be8972e1-9b2a-40a0-99d4-1b2efed42d9e/images/2e12887320a433f4b237f9545c53fe3eccc2e6ab72703adb1819dbd78bb4a6e7.png',
+const IMGS = {
+  logo: 'https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/b11ds7pz_3.png',
+  crmDark: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/acpz9sas_crm_dark.webp',
+  crmLight: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/cn4ocz8v_CRM_DESKTOP.webp',
+  cotizador: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/89j6rhxh_cotizador_de_repuestos-dark.webp',
+  clienteNoche: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/avbev6dn_cliente_link_cotizacion_noche.webp',
+  clienteDia: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/ylo1nmv9_cliente_link_cotizacion_dia.webp',
 };
 
-/* ─── 1. HERO ─── */
+/* ═══════════════════════════════════════
+   1. HERO
+   ═══════════════════════════════════════ */
 const HeroSection = () => {
-  const navigate = useNavigate();
+  const scrollTo = (id) => {
+    const el = document.querySelector(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden pt-20" data-testid="hero-section">
-      <img src={IMAGES.heroBg} alt="" className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-screen" />
+      {/* Mesh gradient background */}
+      <div className="absolute inset-0 bg-[#0A0817]" />
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#4F46FF]/8 rounded-full blur-[160px]" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#747CF5]/6 rounded-full blur-[140px]" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 w-full">
         <div className="text-center max-w-4xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-6" data-testid="hero-overline">
-            Ecosistema Automotriz Digital
-          </p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter leading-none text-white mb-6">
-            Descubre todo lo que tu{' '}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-400 to-rose-400">vehículo</span>
-            {' '}y tu{' '}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">taller</span>
-            {' '}pueden hacer con VERSO
+          <h1 className="font-headline text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter leading-[0.95] text-white mb-6">
+            Digitaliza tu taller.
+            <br />
+            <span className="text-gradient-forge">Tu cliente aprueba desde el celular.</span>
           </h1>
-          <p className="text-base sm:text-lg text-neutral-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Consulta el historial de cualquier vehículo o transforma tu taller con tecnología diseñada para crecer.
+
+          <p className="font-body text-base sm:text-lg text-[#A8A3B8] max-w-2xl mx-auto mb-10 leading-relaxed">
+            Software de gestión para talleres mecánicos y servitecas en Colombia. Órdenes de servicio, 
+            planes de mantenimiento, control de calidad y seguimiento en tiempo real para tu cliente. 
+            Todo en una sola plataforma.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
             <Button
-              onClick={() => navigate('/reportes')}
-              className="bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 text-base shadow-lg shadow-fuchsia-500/20 w-full sm:w-auto"
-              data-testid="hero-cta-reports"
+              onClick={() => scrollTo('#contacto')}
+              className="gradient-forge text-white font-semibold rounded-lg px-8 py-4 text-base hover:opacity-90 transition-opacity shadow-xl shadow-[#4F46FF]/25 w-full sm:w-auto"
+              data-testid="hero-cta-demo"
             >
-              <Search className="mr-2" size={18} />
-              Comprar informe vehicular
+              Pide tu DEMO gratis
             </Button>
             <Button
-              onClick={() => navigate('/talleres')}
-              className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 text-base shadow-lg shadow-cyan-500/20 w-full sm:w-auto"
-              data-testid="hero-cta-talleres"
+              onClick={() => scrollTo('#producto')}
+              variant="outline"
+              className="border-[#4F46FF]/50 text-white hover:bg-[#4F46FF]/10 rounded-lg px-8 py-4 text-base w-full sm:w-auto bg-transparent"
+              data-testid="hero-cta-how"
             >
-              <Wrench className="mr-2" size={18} />
-              Probar VERSO Talleres
+              Ver cómo funciona
+              <ArrowDown className="ml-2" size={16} />
             </Button>
           </div>
+
+          <p className="font-caption text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[#A8A3B8]/60">
+            Sin tarjeta de crédito · Prueba gratuita de 30 días
+          </p>
         </div>
 
-        {/* Stats Cards */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-          {[
-            { value: '+15,000', label: 'Talleres activos', icon: Wrench },
-            { value: '+500K', label: 'Informes generados', icon: FileText },
-            { value: '98%', label: 'Clientes satisfechos', icon: Star },
-            { value: '24/7', label: 'Disponibilidad', icon: Zap },
-          ].map((stat, i) => (
-            <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center hover:border-purple-500/30 transition-all duration-300" data-testid={`hero-stat-${i}`}>
-              <stat.icon className="text-purple-400 mx-auto mb-2" size={20} />
-              <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{stat.value}</div>
-              <div className="text-neutral-400 text-xs sm:text-sm mt-1">{stat.label}</div>
-            </div>
+        {/* Dashboard mockup */}
+        <div className="mt-16 max-w-5xl mx-auto relative group">
+          <div className="absolute -inset-4 bg-gradient-to-r from-[#4F46FF]/10 to-[#747CF5]/10 rounded-3xl blur-2xl opacity-60 group-hover:opacity-80 transition-opacity" />
+          <div className="relative bg-[#1B1530] border border-white/10 rounded-2xl overflow-hidden p-1">
+            <img src={IMGS.crmDark} alt="Dashboard VERSO Talleres" className="w-full rounded-xl" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ═══════════════════════════════════════
+   2. SOCIAL PROOF BAR
+   ═══════════════════════════════════════ */
+const SocialProof = () => (
+  <section className="relative py-8 bg-[#1B1530] border-y border-white/5" data-testid="social-proof-section">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+      <span className="font-caption text-xs uppercase tracking-[0.12em] text-[#A8A3B8]/60">Usado en talleres reales en Colombia</span>
+      <span className="hidden sm:inline text-white/20">·</span>
+      <span className="text-white text-sm font-medium">Validado en Servinyección, Tuluá — Valle del Cauca</span>
+    </div>
+  </section>
+);
+
+/* ═══════════════════════════════════════
+   3. PROBLEMA
+   ═══════════════════════════════════════ */
+const ProblemSection = () => {
+  const problems = [
+    { icon: ClipboardList, title: 'Órdenes perdidas', desc: 'Papel, Excel, WhatsApp. Nada se conecta. Las órdenes se pierden y los repuestos se olvidan.', color: '#F26060' },
+    { icon: Eye, title: 'Sin control del proceso', desc: 'No sabes en qué estado está cada carro. Tu cliente te llama 5 veces para preguntar "¿cómo va?"', color: '#F5B300' },
+    { icon: BarChart3, title: 'Sin datos reales', desc: 'No sabes cuánto ganaste este mes, qué servicio es el más rentable, ni qué mecánico rinde más.', color: '#7C61BD' },
+    { icon: RefreshCcw, title: 'Sin plan de mantenimiento', desc: 'El cliente se va y no vuelve. No tienes manera de avisarle cuándo le toca el próximo servicio.', color: '#3FBFA8' },
+  ];
+  return (
+    <section className="relative py-24 sm:py-32 bg-[#0A0817]" data-testid="problem-section">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">El problema</p>
+          <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+            El 95% de los talleres en Colombia trabajan en papel o Excel
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {problems.map((p, i) => (
+            <Card key={i} className="bg-[#1B1530] border border-white/5 rounded-2xl p-7 hover:border-white/10 transition-all duration-300" data-testid={`problem-card-${i}`}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ backgroundColor: `${p.color}15` }}>
+                <p.icon style={{ color: p.color }} size={20} />
+              </div>
+              <h3 className="font-headline text-base font-semibold text-white mb-2">{p.title}</h3>
+              <p className="font-body text-[#A8A3B8] text-sm leading-relaxed">{p.desc}</p>
+            </Card>
           ))}
         </div>
       </div>
@@ -77,126 +131,272 @@ const HeroSection = () => {
   );
 };
 
-/* ─── 2. QUICK SELECTION ─── */
-const QuickSelection = () => {
-  const navigate = useNavigate();
+/* ═══════════════════════════════════════
+   4. EL PRODUCTO — VERSO TALLERES
+   ═══════════════════════════════════════ */
+const ProductFlow = () => {
+  const steps = [
+    { num: '01', title: 'Ingreso', desc: 'Se registra el vehículo, cliente, km y fotos del estado inicial.', color: '#F26060' },
+    { num: '02', title: 'Diagnóstico', desc: 'El mecánico analiza y define servicios, repuestos y evidencias.', color: '#F5B300' },
+    { num: '03', title: 'Cotización', desc: 'Se consolida todo y se cotiza con proveedores.', color: '#7C61BD' },
+    { num: '04', title: 'Aprobación', desc: 'El cliente aprueba o rechaza desde su celular.', color: '#4F46FF' },
+    { num: '05', title: 'Reparación', desc: 'Los servicios avanzan cuando los repuestos llegan.', color: '#3FBFA8' },
+    { num: '06', title: 'Control de calidad', desc: 'Checklists obligatorios antes de entregar.', color: '#3DCB7A' },
+    { num: '07', title: 'Entrega', desc: 'Se cierra la orden y el historial queda guardado.', color: '#00E5D0' },
+  ];
   return (
-    <section className="relative py-24 sm:py-32" data-testid="quick-selection-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-4">Elige tu camino</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white">
-            ¿Qué necesitas hoy?
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {/* Reports Card */}
-          <Card className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 sm:p-10 hover:border-fuchsia-500/30 hover:-translate-y-1 transition-all duration-300 group" data-testid="quick-card-reports">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-fuchsia-500/20 to-rose-500/20 flex items-center justify-center mb-6">
-              <Car className="text-fuchsia-400" size={28} />
+    <div className="mb-24">
+      <h3 className="font-headline text-xl sm:text-2xl font-semibold text-white text-center mb-12">
+        Flujo de una orden de servicio
+      </h3>
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
+        {steps.map((s, i) => (
+          <div key={i} className="text-center group" data-testid={`flow-step-${i}`}>
+            <div className="w-12 h-12 mx-auto rounded-xl flex items-center justify-center mb-3 border transition-all duration-300 group-hover:scale-110" style={{ borderColor: `${s.color}40`, backgroundColor: `${s.color}10` }}>
+              <span className="font-caption text-xs font-bold" style={{ color: s.color }}>{s.num}</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-white mb-3">Informe Vehicular</h3>
-            <p className="text-neutral-400 mb-6 leading-relaxed">
-              Consulta el historial completo de un vehículo antes de comprar. Toma decisiones informadas con datos verificados.
-            </p>
-            <ul className="space-y-3 mb-8">
-              {['Historial de mantenimientos', 'Accidentes y siniestros', 'Propietarios anteriores', 'Multas y estado legal'].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-sm text-neutral-300">
-                  <CheckCircle className="text-fuchsia-400 flex-shrink-0" size={16} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Button
-              onClick={() => navigate('/reportes')}
-              className="bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 w-full"
-              data-testid="quick-btn-reports"
-            >
-              Comprar informe
-              <ArrowRight className="ml-2" size={16} />
-            </Button>
-          </Card>
-
-          {/* Talleres Card */}
-          <Card className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 sm:p-10 hover:border-cyan-500/30 hover:-translate-y-1 transition-all duration-300 group" data-testid="quick-card-talleres">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-blue-500/20 flex items-center justify-center mb-6">
-              <Wrench className="text-cyan-400" size={28} />
-            </div>
-            <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-white mb-3">VERSO Talleres</h3>
-            <p className="text-neutral-400 mb-6 leading-relaxed">
-              Digitaliza y automatiza la operación de tu taller. Todo lo que necesitas en una sola plataforma.
-            </p>
-            <ul className="space-y-3 mb-8">
-              {['Órdenes de trabajo digitales', 'Gestión de clientes (CRM)', 'Control total de operación', 'Reportes y analytics'].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-sm text-neutral-300">
-                  <CheckCircle className="text-cyan-400 flex-shrink-0" size={16} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Button
-              onClick={() => navigate('/talleres')}
-              className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 w-full"
-              data-testid="quick-btn-talleres"
-            >
-              Probar gratis
-              <ArrowRight className="ml-2" size={16} />
-            </Button>
-          </Card>
-        </div>
+            <h4 className="font-headline text-sm font-semibold text-white mb-1">{s.title}</h4>
+            <p className="text-[#A8A3B8] text-xs leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
       </div>
-    </section>
+    </div>
   );
 };
 
-/* ─── 3. RESUMEN VERSO TALLERES ─── */
-const TalleresResumen = () => {
-  const navigate = useNavigate();
-  const highlights = [
-    { icon: ClipboardList, title: 'Órdenes de Trabajo', desc: 'Digitales, con seguimiento de estados y asignación a técnicos.' },
-    { icon: Users, title: 'Gestión de Clientes', desc: 'CRM automotriz con historial, recordatorios y fidelización.' },
-    { icon: Package, title: 'Inventario y Repuestos', desc: 'Control de stock con alertas y cotización directa a proveedores.' },
-    { icon: BarChart3, title: 'Reportes y Analytics', desc: 'Dashboards en tiempo real para medir el rendimiento de tu taller.' },
-    { icon: QrCode, title: 'Código QR Vehicular', desc: 'Historial de servicios accesible desde un QR único por vehículo.' },
-    { icon: CalendarClock, title: 'Planes de Mantenimiento', desc: 'Recordatorios automáticos que fidelizan a tus clientes.' },
+const ProductModules = () => {
+  const modules = [
+    { icon: ClipboardList, title: 'Órdenes de servicio', desc: 'Flujo completo: diagnóstico → cotización → aprobación → reparación → entrega. Dos tipos: Normal (completa) y Básica (rápida).', img: null },
+    { icon: Smartphone, title: 'Experiencia del cliente', desc: 'Tu cliente ve el diagnóstico con fotos, aprueba la cotización, y sigue el avance en tiempo real desde su celular.', img: IMGS.clienteNoche },
+    { icon: RefreshCcw, title: 'Planes de mantenimiento', desc: 'Control inteligente de cuándo le toca cada servicio al vehículo. QR compartible para que el cliente vea su plan.', img: null },
+    { icon: MessageSquare, title: 'CRM de alertas', desc: 'Detecta automáticamente qué vehículos necesitan mantenimiento y te permite notificar al cliente por WhatsApp.', img: IMGS.crmDark },
+    { icon: Package, title: 'Cotizador de proveedores', desc: 'Compara precios de diferentes proveedores para el mismo repuesto. Elige el mejor precio con un clic.', img: IMGS.cotizador },
+    { icon: BarChart3, title: 'Dashboard', desc: 'Ingresos vs egresos, estado del taller en porcentajes, órdenes activas por estado. Todo en tiempo real.', img: IMGS.crmLight },
+    { icon: FileText, title: 'Historial vehicular', desc: 'Todos los servicios, repuestos e insumos de todas las órdenes. Filtrable por fecha, técnico, cliente o vehículo.', img: null },
+    { icon: Wrench, title: 'Inventario', desc: 'Control de repuestos e insumos del taller. Stock en tiempo real con alertas de mínimos.', img: null },
+    { icon: TrendingUp, title: 'Integración contable', desc: 'Conecta con SIIGO o Alegra para facturación automática y sincronización de inventario.', img: null },
   ];
   return (
-    <section className="relative py-24 sm:py-32" data-testid="talleres-resumen-section">
+    <div className="mb-24">
+      <h3 className="font-headline text-xl sm:text-2xl font-semibold text-white text-center mb-4">
+        Módulos del sistema
+      </h3>
+      <p className="text-[#A8A3B8] text-center mb-12 max-w-xl mx-auto text-sm">
+        Cada módulo diseñado para resolver un problema real de tu taller.
+      </p>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {modules.map((m, i) => (
+          <Card key={i} className="bg-[#1B1530] border border-white/5 rounded-2xl overflow-hidden hover:border-[#4F46FF]/30 transition-all duration-300 group" data-testid={`module-card-${i}`}>
+            {m.img && (
+              <div className="h-44 overflow-hidden border-b border-white/5">
+                <img src={m.img} alt={m.title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+              </div>
+            )}
+            <div className="p-6">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-9 h-9 rounded-lg bg-[#4F46FF]/10 flex items-center justify-center">
+                  <m.icon className="text-[#4F46FF]" size={18} />
+                </div>
+                <h4 className="font-headline text-sm font-semibold text-white">{m.title}</h4>
+              </div>
+              <p className="text-[#A8A3B8] text-sm leading-relaxed">{m.desc}</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const ClientExperience = () => (
+  <div className="mb-8">
+    <div className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#00E5D0] mb-4">Diferencial clave</p>
+          <h3 className="font-headline text-2xl sm:text-3xl font-bold text-white mb-4">
+            Tu cliente no está a ciegas
+          </h3>
+          <p className="text-[#A8A3B8] mb-6 leading-relaxed">
+            Desde su celular puede ver el diagnóstico con fotos, aprobar la cotización, 
+            seguir el avance en tiempo real y ver el plan de mantenimiento con QR.
+          </p>
+          <div className="bg-[#4F46FF]/10 border border-[#4F46FF]/20 rounded-xl p-4">
+            <p className="text-white text-sm font-medium">
+              "Esto genera confianza y transparencia total. Y hace que el cliente vuelva solo."
+            </p>
+          </div>
+        </div>
+        <div className="flex justify-center gap-4">
+          <div className="w-[160px] sm:w-[180px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10">
+            <img src={IMGS.clienteDia} alt="Vista cliente día" className="w-full" />
+          </div>
+          <div className="w-[160px] sm:w-[180px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10 mt-8">
+            <img src={IMGS.clienteNoche} alt="Vista cliente noche" className="w-full" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const ProductSection = () => (
+  <section id="producto" className="relative py-24 sm:py-32 bg-[#0A0817]" data-testid="product-section">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center mb-16">
+        <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">El producto</p>
+        <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-4">
+          Todo lo que tu taller necesita. En una sola plataforma.
+        </h2>
+        <p className="text-[#A8A3B8] max-w-2xl mx-auto">
+          Desde el diagnóstico hasta la entrega del vehículo. Sin papel, sin desorden, sin excusas.
+        </p>
+      </div>
+      <ProductFlow />
+      <ProductModules />
+      <ClientExperience />
+    </div>
+  </section>
+);
+
+/* ═══════════════════════════════════════
+   5. PLANES Y PRECIOS
+   ═══════════════════════════════════════ */
+const PlansSection = () => {
+  const plans = [
+    {
+      name: 'Plan Serviteca', price: '$49.000', period: 'COP/mes',
+      target: 'Servitecas y centros de cambio rápido',
+      features: ['Órdenes básicas', 'Hasta 2 usuarios', 'Historial vehicular', 'Soporte WhatsApp'],
+      popular: false,
+    },
+    {
+      name: 'Plan Básico', price: '$89.000', period: 'COP/mes',
+      target: 'Talleres pequeños que están empezando',
+      features: ['Órdenes completas', 'Hasta 3 usuarios', 'CRM de alertas', 'Dashboard básico', 'Soporte WhatsApp'],
+      popular: false,
+    },
+    {
+      name: 'Taller Pro', price: '$159.000', period: 'COP/mes',
+      target: 'Talleres medianos (2-8 técnicos)',
+      features: ['Todo en Básico', 'Usuarios ilimitados', 'Cotizador proveedores', 'Control de calidad', 'Planes mantenimiento', 'Dashboard avanzado', 'Integración contable'],
+      popular: true,
+    },
+    {
+      name: 'Taller Premium', price: '$329.000', period: 'COP/mes por sede',
+      target: 'Talleres grandes y multisede',
+      features: ['Todo en Pro', 'Multi-sede', 'API personalizada', 'Onboarding asistido', 'Soporte prioritario', 'Reportes personalizados'],
+      popular: false,
+    },
+  ];
+
+  const scrollTo = (id) => {
+    const el = document.querySelector(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section id="planes" className="relative py-24 sm:py-32 bg-[#0A0817]" data-testid="plans-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-4">VERSO Talleres</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
-            Digitaliza tu taller con{' '}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">
-              tecnología que funciona
-            </span>
+        <div className="text-center mb-16">
+          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">Planes y precios</p>
+          <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-4">
+            Un plan para cada tipo de taller
           </h2>
-          <p className="text-neutral-400 max-w-2xl mx-auto">
-            Software completo para talleres mecánicos. Gestiona órdenes, clientes, inventario y mucho más.
+          <p className="text-[#A8A3B8] max-w-xl mx-auto">
+            Precios en pesos colombianos. Sin sorpresas. Sin contratos de permanencia.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          {highlights.map((h, i) => (
-            <Card key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-7 hover:border-cyan-500/30 hover:-translate-y-1 transition-all duration-300" data-testid={`talleres-highlight-${i}`}>
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 flex items-center justify-center mb-4">
-                <h.icon className="text-cyan-400" size={22} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {plans.map((plan, i) => (
+            <Card
+              key={i}
+              className={`rounded-2xl p-7 transition-all duration-300 relative ${
+                plan.popular
+                  ? 'bg-[#1B1530] border-2 border-[#4F46FF] hover:-translate-y-1 shadow-xl shadow-[#4F46FF]/10'
+                  : 'bg-[#1B1530] border border-white/5 hover:border-white/10 hover:-translate-y-1'
+              }`}
+              data-testid={`plan-card-${i}`}
+            >
+              {plan.popular && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <span className="gradient-forge text-white text-[10px] font-caption uppercase tracking-[0.12em] font-bold px-4 py-1.5 rounded-full">
+                    Más popular
+                  </span>
+                </div>
+              )}
+              <h3 className="font-headline text-base font-semibold text-white mb-1">{plan.name}</h3>
+              <p className="text-[#A8A3B8] text-xs mb-4">{plan.target}</p>
+              <div className="mb-5">
+                <span className="font-headline text-3xl font-bold text-white">{plan.price}</span>
+                <span className="text-[#A8A3B8] text-xs ml-1.5">{plan.period}</span>
               </div>
-              <h3 className="text-base font-medium text-white mb-1.5">{h.title}</h3>
-              <p className="text-neutral-400 text-sm leading-relaxed">{h.desc}</p>
+              <ul className="space-y-2.5 mb-7">
+                {plan.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-[#A8A3B8]">
+                    <CheckCircle className="text-[#3DCB7A] flex-shrink-0 mt-0.5" size={14} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <Button
+                onClick={() => scrollTo('#contacto')}
+                className={`w-full rounded-lg py-3 font-medium text-sm ${
+                  plan.popular
+                    ? 'gradient-forge text-white hover:opacity-90 shadow-lg shadow-[#4F46FF]/20'
+                    : 'border border-white/10 text-white hover:bg-white/5 bg-transparent'
+                }`}
+              >
+                Empezar prueba gratis
+              </Button>
             </Card>
           ))}
         </div>
 
-        <div className="text-center">
+        <p className="text-center text-[#A8A3B8]/60 text-xs mt-8">
+          Pago anual disponible con 2 meses gratis. Todos los precios incluyen soporte técnico por WhatsApp.
+        </p>
+      </div>
+    </section>
+  );
+};
+
+/* ═══════════════════════════════════════
+   6. VERSO REPORTES — PRÓXIMAMENTE
+   ═══════════════════════════════════════ */
+const ReportesSection = () => {
+  const [email, setEmail] = useState('');
+  return (
+    <section id="reportes" className="relative py-24 sm:py-32 overflow-hidden" data-testid="reportes-section">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#FF2D7A]/8 via-[#0A0817] to-[#7B61FF]/8" />
+      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#FF2D7A] mb-4">Nuevo producto</p>
+        <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3">
+          VERSO REPORTES
+        </h2>
+        <p className="font-headline text-xl sm:text-2xl font-light text-[#A8A3B8] mb-6">
+          Próximamente
+        </p>
+        <p className="text-[#A8A3B8] mb-10 max-w-lg mx-auto leading-relaxed">
+          Reportes vehiculares para Colombia. Pronto podrás consultar el historial de mantenimiento 
+          completo de cualquier vehículo.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <Input
+            type="email"
+            placeholder="Tu correo electrónico"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="bg-[#1B1530] border-white/10 text-white placeholder:text-[#A8A3B8]/50 rounded-lg h-12 focus:border-[#FF2D7A] focus:ring-[#FF2D7A]"
+            data-testid="reportes-email-input"
+          />
           <Button
-            onClick={() => navigate('/talleres')}
-            className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 text-base shadow-lg shadow-cyan-500/20"
-            data-testid="talleres-ver-mas-btn"
+            className="bg-gradient-to-r from-[#FF2D7A] to-[#7B61FF] text-white font-medium rounded-lg px-6 h-12 hover:opacity-90 whitespace-nowrap"
+            data-testid="reportes-notify-btn"
           >
-            Ver todas las funcionalidades
-            <ArrowRight className="ml-2" size={18} />
+            <Mail className="mr-2" size={16} />
+            Avísame
           </Button>
         </div>
       </div>
@@ -204,305 +404,97 @@ const TalleresResumen = () => {
   );
 };
 
-/* ─── 4. BENEFICIOS ─── */
-const BenefitsSection = () => {
-  const benefits = [
-    { icon: TrendingUp, title: 'Más ingresos', desc: 'Aumenta tu facturación con cotizaciones rápidas, seguimiento de servicios y planes de mantenimiento que generan recurrencia.', stat: '+35%', statLabel: 'ingresos promedio' },
-    { icon: ShieldCheck, title: 'Menos errores', desc: 'Elimina el papeleo, los olvidos y los errores manuales. Cada proceso está digitalizado y controlado.', stat: '-80%', statLabel: 'errores operativos' },
-    { icon: Heart, title: 'Más clientes fieles', desc: 'Seguimiento automático, recordatorios y transparencia que convierten clientes ocasionales en clientes de por vida.', stat: '3x', statLabel: 'retención de clientes' },
-  ];
-  return (
-    <section className="relative py-24 sm:py-32" data-testid="benefits-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-4">Resultados reales</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white">
-            Beneficios que impactan tu negocio
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {benefits.map((b, i) => (
-            <Card key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 sm:p-10 hover:border-cyan-500/20 transition-all duration-300" data-testid={`benefit-card-${i}`}>
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/15 to-blue-500/15 flex items-center justify-center mb-5">
-                <b.icon className="text-cyan-400" size={24} />
-              </div>
-              <div className="mb-5">
-                <span className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">{b.stat}</span>
-                <span className="text-neutral-500 text-sm ml-2">{b.statLabel}</span>
-              </div>
-              <h3 className="text-lg font-medium text-white mb-2">{b.title}</h3>
-              <p className="text-neutral-400 text-sm leading-relaxed">{b.desc}</p>
-            </Card>
+/* ═══════════════════════════════════════
+   7. TESTIMONIOS
+   ═══════════════════════════════════════ */
+const TestimonialsSection = () => (
+  <section className="relative py-24 sm:py-32 bg-[#0A0817]" data-testid="testimonials-section">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center mb-16">
+        <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">Prueba social</p>
+        <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+          Lo que dicen los talleres
+        </h2>
+      </div>
+
+      <Card className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12 text-center" data-testid="testimonial-card">
+        <div className="flex justify-center gap-1 mb-6">
+          {[...Array(5)].map((_, i) => (
+            <Star key={i} className="text-[#F5B300] fill-[#F5B300]" size={20} />
           ))}
         </div>
-      </div>
-    </section>
-  );
-};
-
-/* ─── 8. PLANES ─── */
-const PlansSection = () => {
-  const navigate = useNavigate();
-  const plans = [
-    {
-      name: 'Básico',
-      price: 'Gratis',
-      period: 'para siempre',
-      desc: 'Ideal para talleres que quieren empezar a digitalizarse.',
-      features: ['Hasta 50 órdenes/mes', '1 usuario', 'Gestión básica de clientes', 'Reportes esenciales'],
-      cta: 'Empezar gratis',
-      popular: false,
-    },
-    {
-      name: 'Profesional',
-      price: '$99.000',
-      period: '/mes',
-      desc: 'Para talleres en crecimiento que buscan eficiencia.',
-      features: ['Órdenes ilimitadas', 'Hasta 5 usuarios', 'CRM completo', 'Cotización proveedores', 'Checklist de calidad', 'Seguimiento tiempo real'],
-      cta: 'Probar 14 días gratis',
-      popular: true,
-    },
-    {
-      name: 'Enterprise',
-      price: 'Personalizado',
-      period: '',
-      desc: 'Para redes de talleres y operaciones a gran escala.',
-      features: ['Todo en Profesional', 'Usuarios ilimitados', 'Multi-sede', 'API personalizada', 'Soporte dedicado', 'Onboarding asistido'],
-      cta: 'Contactar ventas',
-      popular: false,
-    },
-  ];
-  return (
-    <section className="relative py-24 sm:py-32" data-testid="plans-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-4">Planes y precios</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
-            Un plan para cada taller
-          </h2>
-          <p className="text-neutral-400 max-w-xl mx-auto">
-            Empieza gratis y escala a medida que tu taller crece.
-          </p>
+        <blockquote className="font-body text-lg sm:text-xl text-white leading-relaxed mb-8 max-w-2xl mx-auto">
+          "Antes perdíamos órdenes en papel todos los días. Con VERSO todo queda registrado 
+          y mis clientes pueden aprobar desde el celular. Es otro nivel."
+        </blockquote>
+        <div>
+          <p className="text-white font-medium">Servinyección</p>
+          <p className="text-[#A8A3B8] text-sm">Tuluá, Valle del Cauca</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {plans.map((plan, i) => (
-            <Card
-              key={i}
-              className={`rounded-3xl p-8 sm:p-10 transition-all duration-300 relative ${
-                plan.popular
-                  ? 'bg-gradient-to-b from-cyan-400/10 to-[#111111] border-2 border-cyan-400/40 hover:-translate-y-1'
-                  : 'bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 hover:-translate-y-1'
-              }`}
-              data-testid={`plan-card-${plan.name.toLowerCase()}`}
-            >
-              {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white text-xs font-semibold px-4 py-1.5 rounded-full">
-                    Más popular
-                  </span>
-                </div>
-              )}
-              <h3 className="text-lg font-medium text-white mb-2">{plan.name}</h3>
-              <div className="mb-2">
-                <span className="text-3xl font-bold text-white">{plan.price}</span>
-                {plan.period && <span className="text-neutral-500 text-sm ml-1">{plan.period}</span>}
-              </div>
-              <p className="text-neutral-400 text-sm mb-6">{plan.desc}</p>
-              <ul className="space-y-3 mb-8">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-sm text-neutral-300">
-                    <CheckCircle className="text-cyan-400 flex-shrink-0 mt-0.5" size={14} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                onClick={() => navigate('/talleres')}
-                className={`w-full rounded-full py-4 font-medium ${
-                  plan.popular
-                    ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-white hover:opacity-90 shadow-lg shadow-cyan-500/20'
-                    : 'border border-white/10 text-white hover:bg-white/5 bg-transparent'
-                }`}
-                data-testid={`plan-btn-${plan.name.toLowerCase()}`}
-              >
-                {plan.cta}
-              </Button>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+      </Card>
 
-/* ─── 9. INFORMES VEHICULARES ─── */
-const ReportsFeatureSection = () => {
-  const navigate = useNavigate();
-  const includes = [
-    'Historial completo de mantenimientos',
-    'Registro de accidentes y siniestros',
-    'Historial de propietarios',
-    'Estado de multas y comparendos',
-    'Vigencia SOAT y tecnomecánica',
-    'Kilometraje verificado',
-    'Alertas y recomendaciones',
-    'Certificado de verificación VERSO',
-  ];
-  return (
-    <section className="relative py-24 sm:py-32" data-testid="reports-feature-section">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-fuchsia-500/5 to-transparent" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="relative group order-2 lg:order-1">
-            <div className="absolute -inset-2 bg-gradient-to-r from-fuchsia-500/10 to-rose-500/10 rounded-3xl blur-2xl" />
-            <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden p-1.5">
-              <img src={IMAGES.reportsMockup} alt="Informe Vehicular" className="w-full rounded-2xl" />
-            </div>
+      <div className="grid grid-cols-3 gap-6 mt-10 max-w-lg mx-auto">
+        {[
+          { value: '+200', label: 'órdenes gestionadas' },
+          { value: '0', label: 'órdenes perdidas' },
+          { value: '100%', label: 'digital' },
+        ].map((stat, i) => (
+          <div key={i} className="text-center" data-testid={`testimonial-stat-${i}`}>
+            <div className="font-headline text-2xl font-bold text-gradient-forge">{stat.value}</div>
+            <div className="text-[#A8A3B8] text-xs mt-1">{stat.label}</div>
           </div>
-          <div className="order-1 lg:order-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fuchsia-400 mb-4">Informes vehiculares</p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
-              Compra con seguridad.{' '}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-400 to-rose-400">
-                Consulta el historial antes de decidir
-              </span>
-            </h2>
-            <p className="text-neutral-400 mb-8 leading-relaxed">
-              Antes de comprar un vehículo usado, consulta su historial completo verificado por la red VERSO. 
-              Evita sorpresas y toma la mejor decisión.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-              {includes.map((item) => (
-                <div key={item} className="flex items-start gap-2.5 text-sm text-neutral-300">
-                  <CheckCircle className="text-fuchsia-400 flex-shrink-0 mt-0.5" size={14} />
-                  {item}
-                </div>
-              ))}
-            </div>
-            <Button
-              onClick={() => navigate('/reportes')}
-              className="bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 text-base shadow-lg shadow-fuchsia-500/20"
-              data-testid="reports-section-cta"
-            >
-              <Search className="mr-2" size={18} />
-              Comprar informe vehicular
-            </Button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ─── 10. PRÓXIMAMENTE ─── */
-const ComingSoonSection = () => {
-  const upcoming = [
-    {
-      title: 'VERSO Propietarios',
-      desc: 'La app definitiva para dueños de vehículos. Lleva el control de mantenimientos, gastos y documentos de tu vehículo en un solo lugar.',
-      icon: Car,
-      color: 'fuchsia',
-    },
-    {
-      title: 'VERSO Proveedores',
-      desc: 'Conecta tu catálogo con miles de talleres. Recibe pedidos automáticos, gestiona inventario y haz crecer tu negocio de repuestos.',
-      icon: Package,
-      color: 'cyan',
-    },
-  ];
-  return (
-    <section className="relative py-24 sm:py-32" data-testid="coming-soon-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-6">
-            <Sparkles className="text-amber-400" size={14} />
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">Próximamente</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
-            El ecosistema VERSO sigue creciendo
-          </h2>
-          <p className="text-neutral-400 max-w-2xl mx-auto">
-            Estamos construyendo nuevas herramientas para conectar a todos los actores de la industria automotriz.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {upcoming.map((item, i) => (
-            <Card key={i} className="bg-[#111111] border border-dashed border-[#404040] rounded-3xl p-8 sm:p-10 relative overflow-hidden" data-testid={`coming-soon-${i}`}>
-              <div className="absolute top-4 right-4">
-                <span className="bg-amber-400/10 text-amber-400 text-xs font-semibold px-3 py-1 rounded-full border border-amber-400/20">
-                  Pronto
-                </span>
-              </div>
-              <div className={`w-14 h-14 rounded-2xl ${item.color === 'fuchsia' ? 'bg-fuchsia-500/15' : 'bg-cyan-400/15'} flex items-center justify-center mb-6`}>
-                <item.icon className={item.color === 'fuchsia' ? 'text-fuchsia-400' : 'text-cyan-400'} size={28} />
-              </div>
-              <h3 className="text-xl font-medium text-white mb-3">{item.title}</h3>
-              <p className="text-neutral-400 text-sm leading-relaxed">{item.desc}</p>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ─── 11. CTA FINAL ─── */
-const FinalCTA = () => {
-  const navigate = useNavigate();
-  return (
-    <section className="relative py-24 sm:py-32" data-testid="final-cta-section">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Card className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-10 sm:p-16 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-fuchsia-500/5 via-transparent to-cyan-400/5" />
-          <div className="relative">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
-              Empieza hoy con VERSO
-            </h2>
-            <p className="text-neutral-400 max-w-xl mx-auto mb-10 leading-relaxed">
-              Ya sea que necesites consultar el historial de un vehículo o transformar la operación de tu taller, 
-              VERSO tiene la solución para ti.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button
-                onClick={() => navigate('/reportes')}
-                className="bg-gradient-to-r from-fuchsia-500 to-rose-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 text-base shadow-lg shadow-fuchsia-500/20 w-full sm:w-auto"
-                data-testid="final-cta-reports"
-              >
-                <Search className="mr-2" size={18} />
-                Comprar informe
-              </Button>
-              <Button
-                onClick={() => navigate('/talleres')}
-                className="bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-medium hover:opacity-90 rounded-full px-8 py-4 text-base shadow-lg shadow-cyan-500/20 w-full sm:w-auto"
-                data-testid="final-cta-talleres"
-              >
-                <Wrench className="mr-2" size={18} />
-                Probar gratis
-              </Button>
-            </div>
-          </div>
-        </Card>
-      </div>
-    </section>
-  );
-};
-
-/* ─── HOME PAGE ─── */
-export const Home = () => {
-  return (
-    <div className="relative bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 min-h-screen">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/30 via-transparent to-transparent" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
-      <div className="relative">
-        <HeroSection />
-        <QuickSelection />
-        <TalleresResumen />
-        <BenefitsSection />
-        <PlansSection />
-        <ReportsFeatureSection />
-        <ComingSoonSection />
-        <FinalCTA />
+        ))}
       </div>
     </div>
-  );
-};
+  </section>
+);
+
+/* ═══════════════════════════════════════
+   8. CTA FINAL
+   ═══════════════════════════════════════ */
+const FinalCTA = () => (
+  <section id="contacto" className="relative py-24 sm:py-32 overflow-hidden" data-testid="final-cta-section">
+    <div className="absolute inset-0 gradient-forge opacity-90" />
+    <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-40" />
+    <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
+        Deja de perder plata en papel
+      </h2>
+      <p className="text-white/80 text-base sm:text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+        Digitaliza tu taller en 15 minutos. Prueba gratis por 30 días. Sin tarjeta de crédito.
+      </p>
+      <Button
+        className="bg-white text-[#4F46FF] font-semibold rounded-lg px-10 py-4 text-base hover:bg-white/90 transition-opacity shadow-xl"
+        data-testid="final-cta-demo"
+      >
+        Pide tu DEMO gratis
+      </Button>
+      <div className="mt-6">
+        <a
+          href="https://wa.me/573000000000"
+          target="_blank"
+          rel="noreferrer"
+          className="text-white/70 hover:text-white text-sm underline underline-offset-4 transition-colors"
+        >
+          O escríbenos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+);
+
+/* ═══════════════════════════════════════
+   HOME PAGE
+   ═══════════════════════════════════════ */
+export const Home = () => (
+  <div className="bg-[#0A0817]">
+    <HeroSection />
+    <SocialProof />
+    <ProblemSection />
+    <ProductSection />
+    <PlansSection />
+    <ReportesSection />
+    <TestimonialsSection />
+    <FinalCTA />
+  </div>
+);

@@ -1,104 +1,78 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Footer = () => {
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  const scrollTo = (id) => {
+    const el = document.querySelector(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <footer id="contacto" className="relative py-20 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-slate-900 to-slate-900"></div>
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          {/* Logo and description */}
-          <div className="col-span-1 md:col-span-2">
-            <div className="mb-6">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/b11ds7pz_3.png" 
-                alt="VERSO" 
-                className="h-12 w-auto"
+    <footer className="bg-[#0A0817] border-t border-white/5 pt-16 pb-8" data-testid="footer">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+          <div className="md:col-span-1">
+            <Link to="/">
+              <img
+                src="https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/b11ds7pz_3.png"
+                alt="VERSO SOFTECH"
+                className="h-10 w-auto mb-4"
               />
-            </div>
-            <p className="text-gray-400 leading-relaxed mb-6">
-              Conectando el futuro del sector automotriz con soluciones digitales innovadoras 
-              para talleres, proveedores y toda la industria.
+            </Link>
+            <p className="text-[#A8A3B8] text-sm leading-relaxed">
+              Software de gestión para talleres mecánicos en Colombia.
             </p>
-            <div className="flex space-x-4">
-              {[Facebook, Twitter, Instagram, Linkedin].map((Icon, index) => (
-                <button 
-                  key={index}
-                  className="w-10 h-10 rounded-full bg-white/5 border border-purple-500/20 flex items-center justify-center hover:bg-purple-500/10 hover:border-purple-500/40 transition-all duration-300"
-                >
-                  <Icon className="text-gray-400 hover:text-purple-400 transition-colors" size={18} />
-                </button>
-              ))}
-            </div>
           </div>
 
-          {/* Quick links */}
           <div>
-            <h3 className="text-white font-bold mb-4">Enlaces Rápidos</h3>
+            <h4 className="font-caption text-xs uppercase tracking-[0.12em] text-white/60 mb-4">Producto</h4>
             <ul className="space-y-3">
-              {[
-                { name: 'Productos', href: '#productos' },
-                { name: 'Nosotros', href: '#nosotros' },
-                { name: 'FAQ', href: '#faq' },
-                { name: 'Reportes', href: '#reportes' }
-              ].map((link) => (
-                <li key={link.name}>
-                  <button 
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-gray-400 hover:text-purple-400 transition-colors"
-                  >
-                    {link.name}
-                  </button>
-                </li>
-              ))}
+              <li><button onClick={() => scrollTo('#producto')} className="text-[#A8A3B8] hover:text-white text-sm transition-colors">Talleres</button></li>
+              <li><button onClick={() => scrollTo('#reportes')} className="text-[#A8A3B8] hover:text-white text-sm transition-colors">Reportes</button></li>
+              <li><button onClick={() => scrollTo('#planes')} className="text-[#A8A3B8] hover:text-white text-sm transition-colors">Planes</button></li>
             </ul>
           </div>
 
-          {/* Contact info */}
           <div>
-            <h3 className="text-white font-bold mb-4">Contacto</h3>
-            <ul className="space-y-4">
-              <li className="flex items-start space-x-3">
-                <Mail className="text-purple-400 mt-1 flex-shrink-0" size={18} />
-                <span className="text-gray-400 text-sm">contacto@versosoftech.com</span>
+            <h4 className="font-caption text-xs uppercase tracking-[0.12em] text-white/60 mb-4">Contacto</h4>
+            <ul className="space-y-3">
+              <li>
+                <a href="https://wa.me/573000000000" target="_blank" rel="noreferrer" className="text-[#A8A3B8] hover:text-white text-sm transition-colors">
+                  WhatsApp
+                </a>
               </li>
-              <li className="flex items-start space-x-3">
-                <Phone className="text-purple-400 mt-1 flex-shrink-0" size={18} />
-                <span className="text-gray-400 text-sm">+57 300 123 4567</span>
+              <li>
+                <a href="mailto:equipo@versosoftech.com" className="text-[#A8A3B8] hover:text-white text-sm transition-colors">
+                  equipo@versosoftech.com
+                </a>
               </li>
-              <li className="flex items-start space-x-3">
-                <MapPin className="text-purple-400 mt-1 flex-shrink-0" size={18} />
-                <span className="text-gray-400 text-sm">Bogotá, Colombia</span>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-caption text-xs uppercase tracking-[0.12em] text-white/60 mb-4">Redes</h4>
+            <ul className="space-y-3">
+              <li>
+                <a href="https://instagram.com/versosoftech" target="_blank" rel="noreferrer" className="text-[#A8A3B8] hover:text-white text-sm transition-colors">
+                  Instagram @versosoftech
+                </a>
+              </li>
+              <li>
+                <a href="https://tiktok.com/@versosoftech" target="_blank" rel="noreferrer" className="text-[#A8A3B8] hover:text-white text-sm transition-colors">
+                  TikTok
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 border-t border-purple-500/20">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-gray-400 text-sm">
-              © {new Date().getFullYear()} VERSO SOFTECH. Todos los derechos reservados.
-            </p>
-            <div className="flex space-x-6">
-              <button className="text-gray-400 hover:text-purple-400 text-sm transition-colors">
-                Política de Privacidad
-              </button>
-              <button className="text-gray-400 hover:text-purple-400 text-sm transition-colors">
-                Términos de Servicio
-              </button>
-            </div>
-          </div>
+        <div className="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-[#A8A3B8]/60 text-xs">
+            VERSO SOFTECH S.A.S. · Tuluá, Valle del Cauca, Colombia
+          </p>
+          <p className="text-[#A8A3B8]/60 text-xs">
+            © 2026 VERSO SOFTECH S.A.S. Todos los derechos reservados.
+          </p>
         </div>
       </div>
     </footer>
