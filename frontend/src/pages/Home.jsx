@@ -15,12 +15,17 @@ const IMGS = {
   dashboardDesktop: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/sdetad95_dashboard_desktop.webp',
   dashboardMobile: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/rr1wkuuy_darhboard_celular_dark.webp',
   ordenDesktop: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/h82u6g3b_orden_desktop.webp',
+  ordenDesktop2: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/5khljads_orden_desktop2.webp',
+  ordenesKanban: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/vux8ck76_ordenes_desktop.webp',
+  tableroDark: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/7mas2j24_tablero_vehiculos_en_el_taller-dark.webp',
   mejorPrecio: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/4m5777o0_mejor_precio_proveedor_desktop.webp',
   crmDark: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/acpz9sas_crm_dark.webp',
   crmLight: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/cn4ocz8v_CRM_DESKTOP.webp',
   cotizador: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/89j6rhxh_cotizador_de_repuestos-dark.webp',
   clienteNoche: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/avbev6dn_cliente_link_cotizacion_noche.webp',
   clienteDia: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/ylo1nmv9_cliente_link_cotizacion_dia.webp',
+  qrDia: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/1lpijdz7_qr_cliente_plandemantenimiento_dia.webp',
+  qrNoche: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/7owskxz8_qr_cliente_plandemantenimiento_noche.webp',
 };
 
 const DEMO_URL = 'https://app.versosoftech.com';
@@ -174,14 +179,14 @@ const ProductFlow = () => {
 
 const ProductModules = () => {
   const modules = [
-    { icon: ClipboardList, title: 'Órdenes de servicio', desc: 'Flujo completo: diagnóstico → cotización → aprobación → reparación → entrega. Dos tipos: Normal (completa) y Básica (rápida).', img: IMGS.ordenDesktop },
+    { icon: ClipboardList, title: 'Órdenes de servicio', desc: 'Flujo completo: diagnóstico → cotización → aprobación → reparación → entrega. Dos tipos: Normal (completa) y Básica (rápida).', img: IMGS.ordenesKanban },
     { icon: Smartphone, title: 'Experiencia del cliente', desc: 'Tu cliente ve el diagnóstico con fotos, aprueba la cotización, y sigue el avance en tiempo real desde su celular.', img: IMGS.clienteNoche },
-    { icon: RefreshCcw, title: 'Planes de mantenimiento', desc: 'Control inteligente de cuándo le toca cada servicio al vehículo. QR compartible para que el cliente vea su plan.', img: null },
+    { icon: RefreshCcw, title: 'Planes de mantenimiento', desc: 'Control inteligente de cuándo le toca cada servicio al vehículo. QR compartible para que el cliente vea su plan.', img: IMGS.qrNoche },
     { icon: MessageSquare, title: 'CRM de alertas', desc: 'Detecta automáticamente qué vehículos necesitan mantenimiento y te permite notificar al cliente por WhatsApp.', img: IMGS.crmDark },
     { icon: Package, title: 'Cotizador de proveedores', desc: 'Compara precios de diferentes proveedores para el mismo repuesto. Elige el mejor precio con un clic.', img: IMGS.mejorPrecio },
     { icon: BarChart3, title: 'Dashboard', desc: 'Ingresos vs egresos, estado del taller en porcentajes, órdenes activas por estado. Todo en tiempo real.', img: IMGS.dashboardDesktop },
-    { icon: FileText, title: 'Historial vehicular', desc: 'Todos los servicios, repuestos e insumos de todas las órdenes. Filtrable por fecha, técnico, cliente o vehículo.', img: null },
-    { icon: Wrench, title: 'Inventario', desc: 'Control de repuestos e insumos del taller. Stock en tiempo real con alertas de mínimos.', img: null },
+    { icon: FileText, title: 'Historial vehicular', desc: 'Todos los servicios, repuestos e insumos de todas las órdenes. Filtrable por fecha, técnico, cliente o vehículo.', img: IMGS.tableroDark },
+    { icon: Wrench, title: 'Inventario', desc: 'Control de repuestos e insumos del taller. Stock en tiempo real con alertas de mínimos.', img: IMGS.ordenDesktop2 },
     { icon: TrendingUp, title: 'Integración contable', desc: 'Conecta con SIIGO o Alegra para facturación automática y sincronización de inventario.', img: null },
   ];
   return (
@@ -236,11 +241,14 @@ const ClientExperience = () => (
           </div>
         </div>
         <div className="flex justify-center gap-4">
-          <div className="w-[160px] sm:w-[180px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10">
-            <img src={IMGS.clienteDia} alt="Vista cliente día" className="w-full" />
+          <div className="w-[140px] sm:w-[160px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10">
+            <img src={IMGS.clienteDia} alt="Cotización del cliente" className="w-full" />
           </div>
-          <div className="w-[160px] sm:w-[180px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10 mt-8">
-            <img src={IMGS.clienteNoche} alt="Vista cliente noche" className="w-full" />
+          <div className="w-[140px] sm:w-[160px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10 mt-8">
+            <img src={IMGS.clienteNoche} alt="Cotización del cliente dark" className="w-full" />
+          </div>
+          <div className="w-[140px] sm:w-[160px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10 hidden sm:block">
+            <img src={IMGS.qrDia} alt="Plan de mantenimiento QR" className="w-full" />
           </div>
         </div>
       </div>
