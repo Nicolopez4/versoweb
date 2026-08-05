@@ -65,7 +65,7 @@ export const Header = () => {
               </button>
             ))}
             <Button
-              onClick={() => scrollToSection('#contacto')}
+              onClick={() => window.open('https://app.versosoftech.com', '_blank')}
               className="gradient-forge text-white font-medium rounded-lg px-6 py-2.5 text-sm hover:opacity-90 transition-opacity shadow-lg shadow-[#4F46FF]/20"
               data-testid="header-cta-demo"
             >
@@ -96,7 +96,7 @@ export const Header = () => {
               </button>
             ))}
             <Button
-              onClick={() => { setIsMenuOpen(false); scrollToSection('#contacto'); }}
+              onClick={() => { setIsMenuOpen(false); window.open('https://app.versosoftech.com', '_blank'); }}
               className="w-full gradient-forge text-white font-medium rounded-lg py-3 mt-4 text-sm"
               data-testid="mobile-cta-demo"
             >

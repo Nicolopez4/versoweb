@@ -37,7 +37,7 @@ export const Footer = () => {
             <h4 className="font-caption text-xs uppercase tracking-[0.12em] text-white/60 mb-4">Contacto</h4>
             <ul className="space-y-3">
               <li>
-                <a href="https://wa.me/573000000000" target="_blank" rel="noreferrer" className="text-[#A8A3B8] hover:text-white text-sm transition-colors">
+                <a href="https://wa.me/573234041480" target="_blank" rel="noreferrer" className="text-[#A8A3B8] hover:text-white text-sm transition-colors">
                   WhatsApp
                 </a>
               </li>

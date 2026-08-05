@@ -11,12 +11,20 @@ import {
 
 const IMGS = {
   logo: 'https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/b11ds7pz_3.png',
+  dashboardDark: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/l0kt3gz5_orden_dashboard-dark.webp',
+  dashboardDesktop: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/sdetad95_dashboard_desktop.webp',
+  dashboardMobile: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/rr1wkuuy_darhboard_celular_dark.webp',
+  ordenDesktop: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/h82u6g3b_orden_desktop.webp',
+  mejorPrecio: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/4m5777o0_mejor_precio_proveedor_desktop.webp',
   crmDark: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/acpz9sas_crm_dark.webp',
   crmLight: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/cn4ocz8v_CRM_DESKTOP.webp',
   cotizador: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/89j6rhxh_cotizador_de_repuestos-dark.webp',
   clienteNoche: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/avbev6dn_cliente_link_cotizacion_noche.webp',
   clienteDia: 'https://customer-assets-7cd3h4nn.emergentagent.net/job_be8972e1-9b2a-40a0-99d4-1b2efed42d9e/artifacts/ylo1nmv9_cliente_link_cotizacion_dia.webp',
 };
+
+const DEMO_URL = 'https://app.versosoftech.com';
+const WHATSAPP_URL = 'https://wa.me/573234041480';
 
 /* ═══════════════════════════════════════
    1. HERO
@@ -49,7 +57,7 @@ const HeroSection = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
             <Button
-              onClick={() => scrollTo('#contacto')}
+              onClick={() => window.open(DEMO_URL, '_blank')}
               className="gradient-forge text-white font-semibold rounded-lg px-8 py-4 text-base hover:opacity-90 transition-opacity shadow-xl shadow-[#4F46FF]/25 w-full sm:w-auto"
               data-testid="hero-cta-demo"
             >
@@ -75,7 +83,7 @@ const HeroSection = () => {
         <div className="mt-16 max-w-5xl mx-auto relative group">
           <div className="absolute -inset-4 bg-gradient-to-r from-[#4F46FF]/10 to-[#747CF5]/10 rounded-3xl blur-2xl opacity-60 group-hover:opacity-80 transition-opacity" />
           <div className="relative bg-[#1B1530] border border-white/10 rounded-2xl overflow-hidden p-1">
-            <img src={IMGS.crmDark} alt="Dashboard VERSO Talleres" className="w-full rounded-xl" />
+            <img src={IMGS.dashboardDark} alt="Dashboard VERSO Talleres" className="w-full rounded-xl" />
           </div>
         </div>
       </div>
@@ -166,12 +174,12 @@ const ProductFlow = () => {
 
 const ProductModules = () => {
   const modules = [
-    { icon: ClipboardList, title: 'Órdenes de servicio', desc: 'Flujo completo: diagnóstico → cotización → aprobación → reparación → entrega. Dos tipos: Normal (completa) y Básica (rápida).', img: null },
+    { icon: ClipboardList, title: 'Órdenes de servicio', desc: 'Flujo completo: diagnóstico → cotización → aprobación → reparación → entrega. Dos tipos: Normal (completa) y Básica (rápida).', img: IMGS.ordenDesktop },
     { icon: Smartphone, title: 'Experiencia del cliente', desc: 'Tu cliente ve el diagnóstico con fotos, aprueba la cotización, y sigue el avance en tiempo real desde su celular.', img: IMGS.clienteNoche },
     { icon: RefreshCcw, title: 'Planes de mantenimiento', desc: 'Control inteligente de cuándo le toca cada servicio al vehículo. QR compartible para que el cliente vea su plan.', img: null },
     { icon: MessageSquare, title: 'CRM de alertas', desc: 'Detecta automáticamente qué vehículos necesitan mantenimiento y te permite notificar al cliente por WhatsApp.', img: IMGS.crmDark },
-    { icon: Package, title: 'Cotizador de proveedores', desc: 'Compara precios de diferentes proveedores para el mismo repuesto. Elige el mejor precio con un clic.', img: IMGS.cotizador },
-    { icon: BarChart3, title: 'Dashboard', desc: 'Ingresos vs egresos, estado del taller en porcentajes, órdenes activas por estado. Todo en tiempo real.', img: IMGS.crmLight },
+    { icon: Package, title: 'Cotizador de proveedores', desc: 'Compara precios de diferentes proveedores para el mismo repuesto. Elige el mejor precio con un clic.', img: IMGS.mejorPrecio },
+    { icon: BarChart3, title: 'Dashboard', desc: 'Ingresos vs egresos, estado del taller en porcentajes, órdenes activas por estado. Todo en tiempo real.', img: IMGS.dashboardDesktop },
     { icon: FileText, title: 'Historial vehicular', desc: 'Todos los servicios, repuestos e insumos de todas las órdenes. Filtrable por fecha, técnico, cliente o vehículo.', img: null },
     { icon: Wrench, title: 'Inventario', desc: 'Control de repuestos e insumos del taller. Stock en tiempo real con alertas de mínimos.', img: null },
     { icon: TrendingUp, title: 'Integración contable', desc: 'Conecta con SIIGO o Alegra para facturación automática y sincronización de inventario.', img: null },
@@ -341,7 +349,7 @@ const PlansSection = () => {
                 ))}
               </ul>
               <Button
-                onClick={() => scrollTo('#contacto')}
+                onClick={() => window.open(DEMO_URL, '_blank')}
                 className={`w-full rounded-lg py-3 font-medium text-sm ${
                   plan.popular
                     ? 'gradient-forge text-white hover:opacity-90 shadow-lg shadow-[#4F46FF]/20'
@@ -464,6 +472,7 @@ const FinalCTA = () => (
         Digitaliza tu taller en 15 minutos. Prueba gratis por 30 días. Sin tarjeta de crédito.
       </p>
       <Button
+        onClick={() => window.open(DEMO_URL, '_blank')}
         className="bg-white text-[#4F46FF] font-semibold rounded-lg px-10 py-4 text-base hover:bg-white/90 transition-opacity shadow-xl"
         data-testid="final-cta-demo"
       >
@@ -471,7 +480,7 @@ const FinalCTA = () => (
       </Button>
       <div className="mt-6">
         <a
-          href="https://wa.me/573000000000"
+          href={WHATSAPP_URL}
           target="_blank"
           rel="noreferrer"
           className="text-white/70 hover:text-white text-sm underline underline-offset-4 transition-colors"
