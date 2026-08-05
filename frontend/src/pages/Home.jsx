@@ -180,8 +180,6 @@ const ProductFlow = () => {
 const ProductModules = () => {
   const modules = [
     { icon: ClipboardList, title: 'Órdenes de servicio', desc: 'Flujo completo: diagnóstico → cotización → aprobación → reparación → entrega. Dos tipos: Normal (completa) y Básica (rápida).', img: IMGS.ordenesKanban },
-    { icon: Smartphone, title: 'Experiencia del cliente', desc: 'Tu cliente ve el diagnóstico con fotos, aprueba la cotización, y sigue el avance en tiempo real desde su celular.', img: IMGS.clienteNoche },
-    { icon: RefreshCcw, title: 'Planes de mantenimiento', desc: 'Control inteligente de cuándo le toca cada servicio al vehículo. QR compartible para que el cliente vea su plan.', img: IMGS.qrNoche },
     { icon: MessageSquare, title: 'CRM de alertas', desc: 'Detecta automáticamente qué vehículos necesitan mantenimiento y te permite notificar al cliente por WhatsApp.', img: IMGS.crmDark },
     { icon: Package, title: 'Cotizador de proveedores', desc: 'Compara precios de diferentes proveedores para el mismo repuesto. Elige el mejor precio con un clic.', img: IMGS.mejorPrecio },
     { icon: BarChart3, title: 'Dashboard', desc: 'Ingresos vs egresos, estado del taller en porcentajes, órdenes activas por estado. Todo en tiempo real.', img: IMGS.dashboardDesktop },
@@ -221,34 +219,75 @@ const ProductModules = () => {
   );
 };
 
+const PhoneMockup = ({ src, alt, className = '' }) => (
+  <div className={`relative ${className}`}>
+    <div className="relative bg-[#0A0817] rounded-[2rem] border-2 border-white/10 p-2 shadow-2xl shadow-[#4F46FF]/10">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-[#0A0817] rounded-b-xl border-x-2 border-b-2 border-white/10 z-10" />
+      <div className="rounded-[1.5rem] overflow-hidden bg-[#1B1530]">
+        <img src={src} alt={alt} className="w-full" />
+      </div>
+    </div>
+  </div>
+);
+
 const ClientExperience = () => (
-  <div className="mb-8">
-    <div className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12">
+  <div className="space-y-16 mb-8">
+    {/* Experiencia del cliente */}
+    <div className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12" data-testid="client-experience-section">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         <div>
-          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#00E5D0] mb-4">Diferencial clave</p>
+          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#00E5D0] mb-4">Experiencia del cliente</p>
           <h3 className="font-headline text-2xl sm:text-3xl font-bold text-white mb-4">
             Tu cliente no está a ciegas
           </h3>
           <p className="text-[#A8A3B8] mb-6 leading-relaxed">
-            Desde su celular puede ver el diagnóstico con fotos, aprobar la cotización, 
-            seguir el avance en tiempo real y ver el plan de mantenimiento con QR.
+            Desde su celular puede ver el diagnóstico con fotos, aprobar la cotización 
+            y seguir el avance en tiempo real. Sin llamadas, sin confusión.
           </p>
-          <div className="bg-[#4F46FF]/10 border border-[#4F46FF]/20 rounded-xl p-4">
-            <p className="text-white text-sm font-medium">
+          <div className="space-y-3">
+            {['Ve el diagnóstico con fotos reales', 'Aprueba o rechaza la cotización', 'Sigue el avance en tiempo real'].map((item) => (
+              <div key={item} className="flex items-center gap-3 text-sm text-white/80">
+                <CheckCircle className="text-[#3DCB7A] flex-shrink-0" size={16} />
+                {item}
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 bg-[#4F46FF]/10 border border-[#4F46FF]/20 rounded-xl p-4">
+            <p className="text-white text-sm font-medium italic">
               "Esto genera confianza y transparencia total. Y hace que el cliente vuelva solo."
             </p>
           </div>
         </div>
-        <div className="flex justify-center gap-4">
-          <div className="w-[140px] sm:w-[160px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10">
-            <img src={IMGS.clienteDia} alt="Cotización del cliente" className="w-full" />
-          </div>
-          <div className="w-[140px] sm:w-[160px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10 mt-8">
-            <img src={IMGS.clienteNoche} alt="Cotización del cliente dark" className="w-full" />
-          </div>
-          <div className="w-[140px] sm:w-[160px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[#4F46FF]/10 hidden sm:block">
-            <img src={IMGS.qrDia} alt="Plan de mantenimiento QR" className="w-full" />
+        <div className="flex justify-center gap-5 sm:gap-8">
+          <PhoneMockup src={IMGS.clienteDia} alt="Cotización del cliente - día" className="w-[140px] sm:w-[170px]" />
+          <PhoneMockup src={IMGS.clienteNoche} alt="Cotización del cliente - noche" className="w-[140px] sm:w-[170px] mt-10" />
+        </div>
+      </div>
+    </div>
+
+    {/* Planes de mantenimiento */}
+    <div className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12" data-testid="maintenance-plans-section">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div className="flex justify-center gap-5 sm:gap-8 order-2 lg:order-1">
+          <PhoneMockup src={IMGS.qrDia} alt="Plan de mantenimiento QR - día" className="w-[140px] sm:w-[170px]" />
+          <PhoneMockup src={IMGS.qrNoche} alt="Plan de mantenimiento QR - noche" className="w-[140px] sm:w-[170px] mt-10" />
+        </div>
+        <div className="order-1 lg:order-2">
+          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#F5B300] mb-4">Planes de mantenimiento</p>
+          <h3 className="font-headline text-2xl sm:text-3xl font-bold text-white mb-4">
+            Que el cliente vuelva sin que lo busques
+          </h3>
+          <p className="text-[#A8A3B8] mb-6 leading-relaxed">
+            Cada vehículo tiene su plan de mantenimiento con QR compartible. Tu cliente escanea, 
+            ve cuándo le toca el próximo servicio y agenda directamente.
+          </p>
+          <div className="space-y-3">
+            {['QR único por vehículo', 'Recordatorios automáticos al cliente', 'Fidelización sin esfuerzo'].map((item) => (
+              <div key={item} className="flex items-center gap-3 text-sm text-white/80">
+                <CheckCircle className="text-[#3DCB7A] flex-shrink-0" size={16} />
+                {item}
+              </div>
+            ))}
           </div>
         </div>
       </div>
