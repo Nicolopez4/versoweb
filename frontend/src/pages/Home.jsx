@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -8,6 +8,37 @@ import {
   MessageSquare, QrCode, RefreshCcw, Clock, Eye, Smartphone,
   TrendingUp, Star, Mail, ArrowDown
 } from 'lucide-react';
+
+/* ─── Scroll Reveal Hook ─── */
+const useReveal = (opts = {}) => {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.unobserve(el); } },
+      { threshold: 0.15, ...opts }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, visible];
+};
+
+const Reveal = ({ children, className = '', delay = 0, direction = 'up' }) => {
+  const [ref, visible] = useReveal();
+  const dirs = { up: 'translate-y-8', down: '-translate-y-8', left: 'translate-x-8', right: '-translate-x-8' };
+  return (
+    <div
+      ref={ref}
+      className={`transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-x-0 translate-y-0' : `opacity-0 ${dirs[direction]}`} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+};
 
 const IMGS = {
   logo: 'https://customer-assets.emergentagent.com/job_verso-autoreports/artifacts/b11ds7pz_3.png',
@@ -48,19 +79,24 @@ const HeroSection = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 w-full">
         <div className="text-center max-w-4xl mx-auto">
-          <h1 className="font-headline text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter leading-[0.95] text-white mb-6">
-            Digitaliza tu taller.
-            <br />
-            <span className="text-gradient-forge">Tu cliente aprueba desde el celular.</span>
-          </h1>
+          <Reveal>
+            <h1 className="font-headline text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter leading-[0.95] text-white mb-6">
+              Digitaliza tu taller.
+              <br />
+              <span className="text-gradient-forge">Tu cliente aprueba desde el celular.</span>
+            </h1>
+          </Reveal>
 
-          <p className="font-body text-base sm:text-lg text-[#A8A3B8] max-w-2xl mx-auto mb-10 leading-relaxed">
-            Software de gestión para talleres mecánicos y servitecas en Colombia. Órdenes de servicio, 
-            planes de mantenimiento, control de calidad y seguimiento en tiempo real para tu cliente. 
-            Todo en una sola plataforma.
-          </p>
+          <Reveal delay={150}>
+            <p className="font-body text-base sm:text-lg text-[#A8A3B8] max-w-2xl mx-auto mb-10 leading-relaxed">
+              Software de gestión para talleres mecánicos y servitecas en Colombia. Órdenes de servicio, 
+              planes de mantenimiento, control de calidad y seguimiento en tiempo real para tu cliente. 
+              Todo en una sola plataforma.
+            </p>
+          </Reveal>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
+          <Reveal delay={300}>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
             <Button
               onClick={() => window.open(DEMO_URL, '_blank')}
               className="gradient-forge text-white font-semibold rounded-lg px-8 py-4 text-base hover:opacity-90 transition-opacity shadow-xl shadow-[#4F46FF]/25 w-full sm:w-auto"
@@ -82,15 +118,18 @@ const HeroSection = () => {
           <p className="font-caption text-[10px] sm:text-xs uppercase tracking-[0.12em] text-[#A8A3B8]/60">
             Sin tarjeta de crédito · Prueba gratuita de 30 días
           </p>
+          </Reveal>
         </div>
 
         {/* Dashboard mockup */}
-        <div className="mt-16 max-w-5xl mx-auto relative group">
+        <Reveal delay={450}>
+          <div className="mt-16 max-w-5xl mx-auto relative group">
           <div className="absolute -inset-4 bg-gradient-to-r from-[#4F46FF]/10 to-[#747CF5]/10 rounded-3xl blur-2xl opacity-60 group-hover:opacity-80 transition-opacity" />
           <div className="relative bg-[#1B1530] border border-white/10 rounded-2xl overflow-hidden p-1">
             <img src={IMGS.dashboardDark} alt="Dashboard VERSO Talleres" className="w-full rounded-xl" />
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -122,21 +161,25 @@ const ProblemSection = () => {
   return (
     <section className="relative py-24 sm:py-32 bg-[#0A0817]" data-testid="problem-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">El problema</p>
-          <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-            El 95% de los talleres en Colombia trabajan en papel o Excel
-          </h2>
-        </div>
+        <Reveal>
+          <div className="text-center mb-16">
+            <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">El problema</p>
+            <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+              El 95% de los talleres en Colombia trabajan en papel o Excel
+            </h2>
+          </div>
+        </Reveal>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {problems.map((p, i) => (
-            <Card key={i} className="bg-[#1B1530] border border-white/5 rounded-2xl p-7 hover:border-white/10 transition-all duration-300" data-testid={`problem-card-${i}`}>
+            <Reveal key={i} delay={i * 100}>
+              <Card className="bg-[#1B1530] border border-white/5 rounded-2xl p-7 hover:border-white/10 transition-all duration-300" data-testid={`problem-card-${i}`}>
               <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ backgroundColor: `${p.color}15` }}>
                 <p.icon style={{ color: p.color }} size={20} />
               </div>
               <h3 className="font-headline text-base font-semibold text-white mb-2">{p.title}</h3>
               <p className="font-body text-[#A8A3B8] text-sm leading-relaxed">{p.desc}</p>
             </Card>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -164,13 +207,15 @@ const ProductFlow = () => {
       </h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
         {steps.map((s, i) => (
-          <div key={i} className="text-center group" data-testid={`flow-step-${i}`}>
+          <Reveal key={i} delay={i * 80}>
+            <div className="text-center group" data-testid={`flow-step-${i}`}>
             <div className="w-12 h-12 mx-auto rounded-xl flex items-center justify-center mb-3 border transition-all duration-300 group-hover:scale-110" style={{ borderColor: `${s.color}40`, backgroundColor: `${s.color}10` }}>
               <span className="font-caption text-xs font-bold" style={{ color: s.color }}>{s.num}</span>
             </div>
             <h4 className="font-headline text-sm font-semibold text-white mb-1">{s.title}</h4>
             <p className="text-[#A8A3B8] text-xs leading-relaxed">{s.desc}</p>
           </div>
+          </Reveal>
         ))}
       </div>
     </div>
@@ -197,7 +242,8 @@ const ProductModules = () => {
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {modules.map((m, i) => (
-          <Card key={i} className="bg-[#1B1530] border border-white/5 rounded-2xl overflow-hidden hover:border-[#4F46FF]/30 transition-all duration-300 group" data-testid={`module-card-${i}`}>
+          <Reveal key={i} delay={i * 80}>
+            <Card className="bg-[#1B1530] border border-white/5 rounded-2xl overflow-hidden hover:border-[#4F46FF]/30 transition-all duration-300 group h-full" data-testid={`module-card-${i}`}>
             {m.img && (
               <div className="h-44 overflow-hidden border-b border-white/5">
                 <img src={m.img} alt={m.title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
@@ -213,6 +259,7 @@ const ProductModules = () => {
               <p className="text-[#A8A3B8] text-sm leading-relaxed">{m.desc}</p>
             </div>
           </Card>
+          </Reveal>
         ))}
       </div>
     </div>
@@ -233,7 +280,8 @@ const PhoneMockup = ({ src, alt, className = '' }) => (
 const ClientExperience = () => (
   <div className="space-y-16 mb-8">
     {/* Experiencia del cliente */}
-    <div className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12" data-testid="client-experience-section">
+    <Reveal>
+      <div className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12" data-testid="client-experience-section">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         <div>
           <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#00E5D0] mb-4">Experiencia del cliente</p>
@@ -263,10 +311,12 @@ const ClientExperience = () => (
           <PhoneMockup src={IMGS.clienteNoche} alt="Cotización del cliente - noche" className="w-[140px] sm:w-[170px] mt-10" />
         </div>
       </div>
-    </div>
+      </div>
+    </Reveal>
 
     {/* Planes de mantenimiento */}
-    <div className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12" data-testid="maintenance-plans-section">
+    <Reveal>
+      <div className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12" data-testid="maintenance-plans-section">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         <div className="flex justify-center gap-5 sm:gap-8 order-2 lg:order-1">
           <PhoneMockup src={IMGS.qrDia} alt="Plan de mantenimiento QR - día" className="w-[140px] sm:w-[170px]" />
@@ -291,7 +341,7 @@ const ClientExperience = () => (
           </div>
         </div>
       </div>
-    </div>
+    </Reveal>
   </div>
 );
 
@@ -299,13 +349,15 @@ const ProductSection = () => (
   <section id="producto" className="relative py-24 sm:py-32 bg-[#0A0817]" data-testid="product-section">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
-        <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">El producto</p>
-        <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-4">
-          Todo lo que tu taller necesita. En una sola plataforma.
-        </h2>
-        <p className="text-[#A8A3B8] max-w-2xl mx-auto">
-          Desde el diagnóstico hasta la entrega del vehículo. Sin papel, sin desorden, sin excusas.
-        </p>
+        <Reveal>
+          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">El producto</p>
+          <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-4">
+            Todo lo que tu taller necesita. En una sola plataforma.
+          </h2>
+          <p className="text-[#A8A3B8] max-w-2xl mx-auto">
+            Desde el diagnóstico hasta la entrega del vehículo. Sin papel, sin desorden, sin excusas.
+          </p>
+        </Reveal>
       </div>
       <ProductFlow />
       <ProductModules />
@@ -353,19 +405,22 @@ const PlansSection = () => {
   return (
     <section id="planes" className="relative py-24 sm:py-32 bg-[#0A0817]" data-testid="plans-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">Planes y precios</p>
-          <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-4">
-            Un plan para cada tipo de taller
-          </h2>
-          <p className="text-[#A8A3B8] max-w-xl mx-auto">
-            Precios en pesos colombianos. Sin sorpresas. Sin contratos de permanencia.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center mb-16">
+            <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">Planes y precios</p>
+            <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-4">
+              Un plan para cada tipo de taller
+            </h2>
+            <p className="text-[#A8A3B8] max-w-xl mx-auto">
+              Precios en pesos colombianos. Sin sorpresas. Sin contratos de permanencia.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {plans.map((plan, i) => (
-            <Card
+            <Reveal key={i} delay={i * 100}>
+              <Card
               key={i}
               className={`rounded-2xl p-7 transition-all duration-300 relative ${
                 plan.popular
@@ -406,6 +461,7 @@ const PlansSection = () => {
                 Empezar prueba gratis
               </Button>
             </Card>
+            </Reveal>
           ))}
         </div>
 
@@ -426,17 +482,20 @@ const ReportesSection = () => {
     <section id="reportes" className="relative py-24 sm:py-32 overflow-hidden" data-testid="reportes-section">
       <div className="absolute inset-0 bg-gradient-to-br from-[#FF2D7A]/8 via-[#0A0817] to-[#7B61FF]/8" />
       <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#FF2D7A] mb-4">Nuevo producto</p>
-        <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3">
-          VERSO REPORTES
-        </h2>
-        <p className="font-headline text-xl sm:text-2xl font-light text-[#A8A3B8] mb-6">
-          Próximamente
-        </p>
-        <p className="text-[#A8A3B8] mb-10 max-w-lg mx-auto leading-relaxed">
-          Reportes vehiculares para Colombia. Pronto podrás consultar el historial de mantenimiento 
-          completo de cualquier vehículo.
-        </p>
+        <Reveal>
+          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#FF2D7A] mb-4">Nuevo producto</p>
+          <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3">
+            VERSO REPORTES
+          </h2>
+          <p className="font-headline text-xl sm:text-2xl font-light text-[#A8A3B8] mb-6">
+            Próximamente
+          </p>
+          <p className="text-[#A8A3B8] mb-10 max-w-lg mx-auto leading-relaxed">
+            Reportes vehiculares para Colombia. Pronto podrás consultar el historial de mantenimiento 
+            completo de cualquier vehículo.
+          </p>
+        </Reveal>
+        <Reveal delay={200}>
         <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
           <Input
             type="email"
@@ -454,6 +513,7 @@ const ReportesSection = () => {
             Avísame
           </Button>
         </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -466,13 +526,16 @@ const TestimonialsSection = () => (
   <section className="relative py-24 sm:py-32 bg-[#0A0817]" data-testid="testimonials-section">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
-        <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">Prueba social</p>
-        <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-          Lo que dicen los talleres
-        </h2>
+        <Reveal>
+          <p className="font-caption text-xs uppercase tracking-[0.12em] text-[#4F46FF] mb-4">Prueba social</p>
+          <h2 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+            Lo que dicen los talleres
+          </h2>
+        </Reveal>
       </div>
 
-      <Card className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12 text-center" data-testid="testimonial-card">
+      <Reveal delay={150}>
+        <Card className="bg-[#1B1530] border border-white/5 rounded-3xl p-8 sm:p-12 text-center" data-testid="testimonial-card">
         <div className="flex justify-center gap-1 mb-6">
           {[...Array(5)].map((_, i) => (
             <Star key={i} className="text-[#F5B300] fill-[#F5B300]" size={20} />
@@ -486,9 +549,11 @@ const TestimonialsSection = () => (
           <p className="text-white font-medium">Servinyección</p>
           <p className="text-[#A8A3B8] text-sm">Tuluá, Valle del Cauca</p>
         </div>
-      </Card>
+        </Card>
+      </Reveal>
 
-      <div className="grid grid-cols-3 gap-6 mt-10 max-w-lg mx-auto">
+      <Reveal delay={300}>
+        <div className="grid grid-cols-3 gap-6 mt-10 max-w-lg mx-auto">
         {[
           { value: '+200', label: 'órdenes gestionadas' },
           { value: '0', label: 'órdenes perdidas' },
@@ -499,7 +564,8 @@ const TestimonialsSection = () => (
             <div className="text-[#A8A3B8] text-xs mt-1">{stat.label}</div>
           </div>
         ))}
-      </div>
+        </div>
+      </Reveal>
     </div>
   </section>
 );
@@ -512,13 +578,16 @@ const FinalCTA = () => (
     <div className="absolute inset-0 gradient-forge opacity-90" />
     <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-40" />
     <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
-        Deja de perder plata en papel
-      </h2>
-      <p className="text-white/80 text-base sm:text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-        Digitaliza tu taller en 15 minutos. Prueba gratis por 30 días. Sin tarjeta de crédito.
-      </p>
-      <Button
+      <Reveal>
+        <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
+          Deja de perder plata en papel
+        </h2>
+        <p className="text-white/80 text-base sm:text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+          Digitaliza tu taller en 15 minutos. Prueba gratis por 30 días. Sin tarjeta de crédito.
+        </p>
+      </Reveal>
+      <Reveal delay={200}>
+        <Button
         onClick={() => window.open(DEMO_URL, '_blank')}
         className="bg-white text-[#4F46FF] font-semibold rounded-lg px-10 py-4 text-base hover:bg-white/90 transition-opacity shadow-xl"
         data-testid="final-cta-demo"
@@ -535,6 +604,7 @@ const FinalCTA = () => (
           O escríbenos por WhatsApp
         </a>
       </div>
+      </Reveal>
     </div>
   </section>
 );
