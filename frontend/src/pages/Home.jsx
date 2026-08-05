@@ -341,6 +341,7 @@ const ClientExperience = () => (
           </div>
         </div>
       </div>
+      </div>
     </Reveal>
   </div>
 );
